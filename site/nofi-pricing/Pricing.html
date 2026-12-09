@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOFI — Program Pricing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001256',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B2A6B',
+        'light-on-primary-container': '#DDE1FF',
+        'light-secondary': '#BB0027',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD8',
+        'light-on-secondary-container': '#410007',
+        'light-tertiary': '#331100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#542100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1B1B20',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2F9',
+        'light-surface-container': '#EFEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E4E1E8',
+        'light-on-surface': '#1B1B20',
+        'light-surface-variant': '#E2E1EE',
+        'light-on-surface-variant': '#454650',
+        'light-outline': '#767681',
+        'light-outline-variant': '#C6C5D2',
+        'light-inverse-surface': '#303035',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#B9C3FF',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#1B2A6B',
+        'dark-primary-container': '#1B2A6B',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#FFB3B1',
+        'dark-on-secondary': '#680011',
+        'dark-secondary-container': '#92001C',
+        'dark-on-secondary-container': '#FFDAD8',
+        'dark-tertiary': '#FFB68F',
+        'dark-on-tertiary': '#542100',
+        'dark-tertiary-container': '#713713',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131317',
+        'dark-on-background': '#E4E1E8',
+        'dark-surface': '#131317',
+        'dark-surface-dim': '#131317',
+        'dark-surface-bright': '#39393E',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1B1B20',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E4E1E8',
+        'dark-surface-variant': '#454650',
+        'dark-on-surface-variant': '#C6C5D2',
+        'dark-outline': '#90909B',
+        'dark-outline-variant': '#454650',
+        'dark-inverse-surface': '#E4E1E8',
+        'dark-inverse-on-surface': '#303035',
+        'dark-inverse-primary': '#4C5A9D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..800;1,5..1200,400..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Cohort Banner -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-sm px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm">
+          Fall Cohort begins <span data-design-text-token="mono-md" class="font-mono text-mono-md">September 9</span> — In-person in Northern Ontario &amp; live online.
+        </p>
+        <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary underline underline-offset-4 hover:text-light-on-primary-container transition-colors duration-state-change">
+          (226) 977-6193
+        </a>
+      </div>
+    </div>
+
+    <!-- Shared Site Header -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../nofi-home/HomeOverview.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-12 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../nofi-home/HomeOverview.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Overview
+          </a>
+          <a href="../nofi-catalog/ProgramsCatalog.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Programs
+          </a>
+          <a href="../nofi-pricing/Pricing.html" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary border-b-2 border-light-secondary pb-gutter-xs">
+            Pricing
+          </a>
+          <a href="../nofi-register/RegistrationIntake.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Registration
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-gutter-xs" role="group" aria-label="Language switch">
+            <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-mono text-mono-md">EN</button>
+            <button type="button" class="rounded-full text-light-on-surface-variant px-gutter-sm py-gutter-xs font-mono text-mono-md hover:text-light-primary transition-colors duration-state-change">FR</button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../nofi-register/RegistrationIntake.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Register now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="py-section px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-sm max-w-3xl">
+          <span class="font-mono text-mono-md text-light-secondary">PRICING • BEGINNER FRENCH A1</span>
+          <h1 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance">One course, three paces.</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Beginner French (A1, Édito A1 textbook) in small groups of 5 students, online or in person in Ontario. Every package covers the same course — 24 sessions, about 40 hours — and includes a weekly 2-hour in-person speaking workshop. You choose the pace.</p>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="a1" class="scroll-mt-32 py-section-lg px-page-margin bg-light-surface">
+        <div id="packages" class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article id="essentiel" class="scroll-mt-32 h-full flex flex-col justify-between gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl target:ring-4 target:ring-light-secondary-container">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm min-h-[28px]">
+                <h3 class="font-headline text-headline-md text-light-primary">Essentiel</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty min-h-[44px]">Learn at a relaxed pace</p>
+              <div class="flex items-baseline gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+                <span class="font-headline text-display-md text-light-primary">$300</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">CAD · full course</span>
+              </div>
+              <dl class="flex flex-col divide-y divide-light-outline-variant">
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Duration</dt><dd class="font-mono text-mono-md text-light-primary text-right">3 months (12 weeks)</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Pace</dt><dd class="font-mono text-mono-md text-light-primary text-right">1 class / week + speaking</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Classes (1.5 h each)</dt><dd class="font-mono text-mono-md text-light-primary text-right">12</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Speaking workshops (2 h, in person)</dt><dd class="font-mono text-mono-md text-light-primary text-right">12</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total sessions</dt><dd class="font-mono text-mono-md text-light-primary text-right">24</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total teaching hours</dt><dd class="font-mono text-mono-md text-light-primary text-right">42 h</dd></div>
+              </dl>
+              <ul class="flex flex-col gap-gutter-xs pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Small group: maximum 5 students</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>1.5-hour classes, online or in person</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Weekly 2-hour in-person speaking workshop</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Curriculum based on the Édito A1 textbook</span></li>
+              </ul>
+            </div>
+            <a href="../nofi-register/RegistrationIntake.html?program=a1&amp;package=essentiel" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>Sign up for Essentiel</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+          <article id="intensif" class="scroll-mt-32 h-full flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-light-secondary shadow-lg bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl target:ring-4 target:ring-light-secondary-container">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm min-h-[28px]">
+                <h3 class="font-headline text-headline-md text-light-primary">Intensif</h3>
+                  <span class="rounded-full bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs font-mono text-mono-md">Most popular</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty min-h-[44px]">The balanced choice</p>
+              <div class="flex items-baseline gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+                <span class="font-headline text-display-md text-light-primary">$400</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">CAD · full course</span>
+              </div>
+              <dl class="flex flex-col divide-y divide-light-outline-variant">
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Duration</dt><dd class="font-mono text-mono-md text-light-primary text-right">2 months (8 weeks)</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Pace</dt><dd class="font-mono text-mono-md text-light-primary text-right">2 classes / week + speaking</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Classes (1.5 h each)</dt><dd class="font-mono text-mono-md text-light-primary text-right">16</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Speaking workshops (2 h, in person)</dt><dd class="font-mono text-mono-md text-light-primary text-right">8</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total sessions</dt><dd class="font-mono text-mono-md text-light-primary text-right">24</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total teaching hours</dt><dd class="font-mono text-mono-md text-light-primary text-right">40 h</dd></div>
+              </dl>
+              <ul class="flex flex-col gap-gutter-xs pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Small group: maximum 5 students</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>1.5-hour classes, online or in person</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Weekly 2-hour in-person speaking workshop</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Curriculum based on the Édito A1 textbook</span></li>
+              </ul>
+            </div>
+            <a href="../nofi-register/RegistrationIntake.html?program=a1&amp;package=intensif" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-secondary text-light-on-secondary hover:bg-light-primary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>Sign up for Intensif</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+          <article id="immersion" class="scroll-mt-32 h-full flex flex-col justify-between gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl target:ring-4 target:ring-light-secondary-container">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm min-h-[28px]">
+                <h3 class="font-headline text-headline-md text-light-primary">Immersion</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty min-h-[44px]">Reach A1 in 6 weeks — ideal for TEF / immigration deadlines</p>
+              <div class="flex items-baseline gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+                <span class="font-headline text-display-md text-light-primary">$600</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">CAD · full course</span>
+              </div>
+              <dl class="flex flex-col divide-y divide-light-outline-variant">
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Duration</dt><dd class="font-mono text-mono-md text-light-primary text-right">6 weeks</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Pace</dt><dd class="font-mono text-mono-md text-light-primary text-right">3 classes / week + speaking</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Classes (1.5 h each)</dt><dd class="font-mono text-mono-md text-light-primary text-right">18</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Speaking workshops (2 h, in person)</dt><dd class="font-mono text-mono-md text-light-primary text-right">6</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total sessions</dt><dd class="font-mono text-mono-md text-light-primary text-right">24</dd></div>
+                  <div class="flex items-start justify-between gap-gutter-md py-gutter-xs"><dt class="font-body text-body-md text-light-on-surface-variant">Total teaching hours</dt><dd class="font-mono text-mono-md text-light-primary text-right">39 h</dd></div>
+              </dl>
+              <ul class="flex flex-col gap-gutter-xs pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Small group: maximum 5 students</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>1.5-hour classes, online or in person</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Weekly 2-hour in-person speaking workshop</span></li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>Curriculum based on the Édito A1 textbook</span></li>
+              </ul>
+            </div>
+            <a href="../nofi-register/RegistrationIntake.html?program=a1&amp;package=immersion" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>Sign up for Immersion</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low p-gutter-lg">
+            <p class="font-title text-title-md text-light-primary">Same course, same 24 sessions — choose your pace.</p>
+            <p class="font-mono text-mono-md text-light-on-surface-variant">Prices in CAD. No taxes added.</p>
+          </div>
+          <div class="flex items-start gap-gutter-md rounded-md border border-light-tertiary-container bg-light-tertiary-container/40 p-gutter-lg" role="note">
+            <span class="material-symbols-outlined text-[28px] text-light-on-tertiary-container" aria-hidden="true">record_voice_over</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-tertiary-container">The speaking workshop is in person — for every student.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Each package includes a mandatory weekly 2-hour in-person speaking workshop (“Atelier oral”), including for students who take their regular classes online. Same price whether your regular classes are online or in person.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Referral -->
+      <section class="py-section px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg rounded-lg bg-light-primary-container p-gutter-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[36px] text-light-on-primary-container" aria-hidden="true">group_add</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-primary">Bring a friend, get $25 off.</h2>
+              <p class="font-body text-body-md text-light-on-primary-container">You get $25 off for each friend who signs up and attends their classes. Ask your friend to enter your name in the “Referred by” field when they register.</p>
+            </div>
+          </div>
+          <a href="../nofi-register/RegistrationIntake.html?program=a1" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-lowest hover:text-light-primary shrink-0">
+            <span>Register now</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group rules + FAQ -->
+      <section class="py-section-lg px-page-margin bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-md text-light-secondary">HOW GROUPS WORK</span>
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">Small groups, real conversation.</h2>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">groups</span><span>Maximum 5 students per class.</span></li>
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">event_available</span><span>Groups open with a minimum of 4 students.</span></li>
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">swap_horiz</span><span>If a group doesn’t fill, the start date may move — or you can switch groups or be refunded.</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-primary">Frequently asked questions</h2>
+            <details class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none p-gutter-lg font-title text-title-md text-light-primary [&::-webkit-details-marker]:hidden">
+                <span>Is the speaking workshop mandatory for online students?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg font-body text-body-md text-light-on-surface-variant">Yes. Every package includes a weekly 2-hour in-person speaking workshop, which is the core of our method.</p>
+            </details>
+            <details class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none p-gutter-lg font-title text-title-md text-light-primary [&::-webkit-details-marker]:hidden">
+                <span>Which package should I choose?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg font-body text-body-md text-light-on-surface-variant">All three cover the same course. Pick the pace that fits your schedule — Immersion if you have a deadline such as a TEF exam.</p>
+            </details>
+            <details class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none p-gutter-lg font-title text-title-md text-light-primary [&::-webkit-details-marker]:hidden">
+                <span>How big are the classes?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg font-body text-body-md text-light-on-surface-variant">Maximum 5 students. Groups open once at least 4 students are registered.</p>
+            </details>
+            <details class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none p-gutter-lg font-title text-title-md text-light-primary [&::-webkit-details-marker]:hidden">
+                <span>Are taxes included?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg font-body text-body-md text-light-on-surface-variant">Prices are in CAD and no taxes are added.</p>
+            </details>
+            <details class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none p-gutter-lg font-title text-title-md text-light-primary [&::-webkit-details-marker]:hidden">
+                <span>How does the referral discount work?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg font-body text-body-md text-light-on-surface-variant">You get $25 off for each friend who signs up and attends their classes.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Other programs -->
+      <section class="py-section-lg px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-light-secondary">OTHER PROGRAMS</span>
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">A2 to C2 and exam prep</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Contact us for pricing on these programs — call <a href="tel:2269776193" class="font-mono text-mono-md text-light-primary underline underline-offset-4">(226) 977-6193</a> or email <a href="mailto:nofissm@gmail.com" class="text-light-primary underline underline-offset-4">nofissm@gmail.com</a>.</p>
+          </div>
+          <ul id="other-programs" class="lg:col-span-8 flex flex-col divide-y divide-light-outline-variant rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg">
+            <li id="a2" class="scroll-mt-32 flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-md target:bg-light-secondary-container target:px-gutter-md target:rounded-md">
+              <span class="font-title text-title-md text-light-primary">French A2 — Elementary</span>
+              <span class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Pricing on request</span>
+                <a href="../nofi-register/RegistrationIntake.html?program=a2" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change"><span>Ask about this program</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+              </span>
+            </li>
+            <li id="b1b2" class="scroll-mt-32 flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-md target:bg-light-secondary-container target:px-gutter-md target:rounded-md">
+              <span class="font-title text-title-md text-light-primary">French B1–B2 — Independent</span>
+              <span class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Pricing on request</span>
+                <a href="../nofi-register/RegistrationIntake.html?program=b1b2" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change"><span>Ask about this program</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+              </span>
+            </li>
+            <li id="c1c2" class="scroll-mt-32 flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-md target:bg-light-secondary-container target:px-gutter-md target:rounded-md">
+              <span class="font-title text-title-md text-light-primary">French C1–C2 — Mastery</span>
+              <span class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Pricing on request</span>
+                <a href="../nofi-register/RegistrationIntake.html?program=c1c2" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change"><span>Ask about this program</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+              </span>
+            </li>
+            <li id="delf" class="scroll-mt-32 flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-md target:bg-light-secondary-container target:px-gutter-md target:rounded-md">
+              <span class="font-title text-title-md text-light-primary">DELF B1 / B2 Intensive</span>
+              <span class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Pricing on request</span>
+                <a href="../nofi-register/RegistrationIntake.html?program=delf" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change"><span>Ask about this program</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+              </span>
+            </li>
+            <li id="tcftef" class="scroll-mt-32 flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-md target:bg-light-secondary-container target:px-gutter-md target:rounded-md">
+              <span class="font-title text-title-md text-light-primary">TCF / TEF Canada Prep</span>
+              <span class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Pricing on request</span>
+                <a href="../nofi-register/RegistrationIntake.html?program=tcftef" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change"><span>Ask about this program</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Placement CTA -->
+      <section class="py-section px-page-margin bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-md text-light-primary">Not sure A1 is the right level?</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Book a free placement call with a native French instructor and we’ll point you to the right group.</p>
+          </div>
+          <a href="../nofi-register/RegistrationIntake.html?program=placement" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span>Book a free placement call</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-primary text-light-on-primary py-section px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="inline-block bg-light-surface-container-lowest rounded-sm p-gutter-sm w-fit">
+            <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-10 w-auto object-contain">
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container max-w-sm text-pretty">
+            Northern Ontario French Institute — La langue, La culture, L’avenir. Standard A1–C2 classes and DELF/TCF/TEF preparation in person and online.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact, Office &amp; Socials</h3>
+          <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container underline underline-offset-4 hover:text-light-on-primary">(226) 977-6193</a>
+          <a href="mailto:nofissm@gmail.com" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">[OFFICE STREET ADDRESS, NORTHERN ONTARIO] • [MAP LINK]</p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Instagram</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Facebook</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">LinkedIn</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">TikTok</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex items-center gap-gutter-md">
+          <div class="bg-light-surface-container-lowest p-gutter-xs rounded-sm shrink-0">
+            <img src="../assets/qr-register.png" alt="Scan to register for NOFI" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Scan to Register</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container">Opens Registration Form</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </div>
+
+
+  <script>
+    // Styles and fonts load after the page, so keep the linked card (#intensif, #delf…) in place
+    // until they're in — unless the visitor starts scrolling themselves.
+    (function () {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      var userMoved = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+      });
+      function align() { if (!userMoved) el.scrollIntoView({ block: 'start' }); }
+      window.addEventListener('load', function () {
+        [50, 400, 1000, 1800].forEach(function (ms) { setTimeout(align, ms); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+      });
+    })();
+  </script>
+  <script src="../assets/i18n.js"></script>
+</body></html>

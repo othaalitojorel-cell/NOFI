@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "site",
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/", "destination": "/nofi-home/HomeOverview.html", "permanent": false }
+  ]
+}

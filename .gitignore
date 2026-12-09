@@ -1,0 +1,10 @@
+# Secrets and local data — never commit
+.env
+data/
+__pycache__/
+*.pyc
+
+# Editor / OS / tool files
+.DS_Store
+.claude/
+.vercel

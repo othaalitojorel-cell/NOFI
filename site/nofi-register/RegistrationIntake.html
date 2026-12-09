@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOFI — Register for the Fall Cohort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001256',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B2A6B',
+        'light-on-primary-container': '#DDE1FF',
+        'light-secondary': '#BB0027',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD8',
+        'light-on-secondary-container': '#410007',
+        'light-tertiary': '#331100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#542100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1B1B20',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2F9',
+        'light-surface-container': '#EFEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E4E1E8',
+        'light-on-surface': '#1B1B20',
+        'light-surface-variant': '#E2E1EE',
+        'light-on-surface-variant': '#454650',
+        'light-outline': '#767681',
+        'light-outline-variant': '#C6C5D2',
+        'light-inverse-surface': '#303035',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#B9C3FF',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#1B2A6B',
+        'dark-primary-container': '#1B2A6B',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#FFB3B1',
+        'dark-on-secondary': '#680011',
+        'dark-secondary-container': '#92001C',
+        'dark-on-secondary-container': '#FFDAD8',
+        'dark-tertiary': '#FFB68F',
+        'dark-on-tertiary': '#542100',
+        'dark-tertiary-container': '#713713',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131317',
+        'dark-on-background': '#E4E1E8',
+        'dark-surface': '#131317',
+        'dark-surface-dim': '#131317',
+        'dark-surface-bright': '#39393E',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1B1B20',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E4E1E8',
+        'dark-surface-variant': '#454650',
+        'dark-on-surface-variant': '#C6C5D2',
+        'dark-outline': '#90909B',
+        'dark-outline-variant': '#454650',
+        'dark-inverse-surface': '#E4E1E8',
+        'dark-inverse-on-surface': '#303035',
+        'dark-inverse-primary': '#4C5A9D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..800;1,5..1200,400..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Cohort Banner -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-sm px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm">
+          Fall Cohort begins <span data-design-text-token="mono-md" class="font-mono text-mono-md">September 9</span> — In-person in Northern Ontario &amp; live online.
+        </p>
+        <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary underline underline-offset-4 hover:text-light-on-primary-container transition-colors duration-state-change">
+          (226) 977-6193
+        </a>
+      </div>
+    </div>
+
+    <!-- Shared Site Header -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../nofi-home/HomeOverview.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-12 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../nofi-home/HomeOverview.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Overview
+          </a>
+          <a href="../nofi-catalog/ProgramsCatalog.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Programs
+          </a>
+          <a href="../nofi-pricing/Pricing.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Pricing
+          </a>
+          <a href="../nofi-register/RegistrationIntake.html" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary border-b-2 border-light-secondary pb-gutter-xs">
+            Registration
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-gutter-xs" role="group" aria-label="Language switch">
+            <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-mono text-mono-md">EN</button>
+            <button type="button" class="rounded-full text-light-on-surface-variant px-gutter-sm py-gutter-xs font-mono text-mono-md hover:text-light-primary transition-colors duration-state-change">FR</button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../nofi-register/RegistrationIntake.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Register now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="py-section px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-sm max-w-3xl">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">REGISTRATION • SEPTEMBER 9 COHORT</span>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance">
+            Register for the Fall Cohort
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Tell us a little about yourself and your goals. A NOFI instructor will contact you within two business days to confirm your level, schedule, and fees.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-section-lg px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Form -->
+          <div class="lg:col-span-8">
+            <form id="register-form" novalidate class="flex flex-col gap-gutter-xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl">
+
+              <!-- Step 1: Contact -->
+              <fieldset class="flex flex-col gap-gutter-md">
+                <legend class="flex items-center gap-gutter-sm mb-gutter-md">
+                  <span class="flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">01</span>
+                  <span class="font-title text-title-lg text-light-primary">Your details</span>
+                </legend>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">Full name <span class="text-light-secondary">*</span></span>
+                    <input name="name" type="text" required autocomplete="name" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <span class="error hidden font-body text-label-sm text-light-error">Please enter your name.</span>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">Email <span class="text-light-secondary">*</span></span>
+                    <input name="email" type="email" required autocomplete="email" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <span class="error hidden font-body text-label-sm text-light-error">Please enter a valid email.</span>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">Phone <span class="text-light-secondary">*</span></span>
+                    <input name="phone" type="tel" required autocomplete="tel" placeholder="(705) 555-0123" class="field rounded-md border-light-outline-variant bg-light-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+                    <span class="error hidden font-body text-label-sm text-light-error">Please enter a phone number.</span>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">City / Town</span>
+                    <input name="city" type="text" autocomplete="address-level2" placeholder="e.g. Sault Ste. Marie" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Step 2: Program -->
+              <fieldset class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-xl">
+                <legend class="flex items-center gap-gutter-sm mb-gutter-md">
+                  <span class="flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">02</span>
+                  <span class="font-title text-title-lg text-light-primary">Program</span>
+                </legend>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">Which program are you interested in? <span class="text-light-secondary">*</span></span>
+                  <select name="program" required class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="">Choose a program…</option>
+                    <optgroup label="Standard A1–C2">
+                      <option value="a1">French A1 — Discovery</option>
+                      <option value="a2">French A2 — Elementary</option>
+                      <option value="b1b2">French B1–B2 — Independent</option>
+                      <option value="c1c2">French C1–C2 — Mastery</option>
+                    </optgroup>
+                    <optgroup label="DELF / TCF / TEF Prep">
+                      <option value="delf">DELF B1 / B2 Intensive</option>
+                      <option value="tcftef">TCF / TEF Canada Prep</option>
+                    </optgroup>
+                    <option value="placement">Not sure yet — book a placement assessment</option>
+                  </select>
+                  <span class="error hidden font-body text-label-sm text-light-error">Please choose a program.</span>
+                </label>
+
+                <label id="package-field" class="hidden flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">A1 package</span>
+                  <select name="package" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="">Not sure yet</option>
+                    <option value="essentiel">Essentiel — 12 weeks, $300</option>
+                    <option value="intensif">Intensif — 8 weeks, $400</option>
+                    <option value="immersion">Immersion — 6 weeks, $600</option>
+                  </select>
+                  <a href="../nofi-pricing/Pricing.html#packages" class="font-body text-label-sm text-light-secondary underline underline-offset-4 w-fit">Compare packages</a>
+                </label>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-body text-label-lg text-light-on-surface">Your current French level</span>
+                  <div class="flex flex-wrap gap-gutter-sm" role="radiogroup">
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="Beginner" class="sr-only">Beginner</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="A1" class="sr-only">A1</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="A2" class="sr-only">A2</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="B1" class="sr-only">B1</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="B2" class="sr-only">B2</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="C1" class="sr-only">C1</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="C2" class="sr-only">C2</label>
+                    <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="Not sure" class="sr-only">Not sure</label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-body text-label-lg text-light-on-surface">How would you like to attend? <span class="text-light-secondary">*</span></span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup">
+                    <label class="cursor-pointer flex items-start gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md has-[:checked]:border-light-primary has-[:checked]:bg-light-surface-container-low has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary">
+                      <input type="radio" name="format" value="In-person" required class="mt-1 text-light-primary focus:ring-light-primary">
+                      <span class="flex flex-col">
+                        <span class="font-title text-title-md text-light-primary">In person</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">Classroom in Northern Ontario</span>
+                      </span>
+                    </label>
+                    <label class="cursor-pointer flex items-start gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md has-[:checked]:border-light-primary has-[:checked]:bg-light-surface-container-low has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary">
+                      <input type="radio" name="format" value="Online" class="mt-1 text-light-primary focus:ring-light-primary">
+                      <span class="flex flex-col">
+                        <span class="font-title text-title-md text-light-primary">Live online</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">Join from anywhere in Canada</span>
+                      </span>
+                    </label>
+                  </div>
+                  <span id="format-error" class="hidden font-body text-label-sm text-light-error">Please choose how you’d like to attend.</span>
+                </div>
+              </fieldset>
+
+              <!-- Step 3: Goals -->
+              <fieldset class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-xl">
+                <legend class="flex items-center gap-gutter-sm mb-gutter-md">
+                  <span class="flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">03</span>
+                  <span class="font-title text-title-lg text-light-primary">Goals &amp; schedule</span>
+                </legend>
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-body text-label-lg text-light-on-surface">Why are you learning French? <span class="font-body text-label-sm text-light-on-surface-variant">(choose any)</span></span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Work / career" class="rounded-sm text-light-primary focus:ring-light-primary">Work / career</label>
+                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Immigration (CLB)" class="rounded-sm text-light-primary focus:ring-light-primary">Immigration (CLB score)</label>
+                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="School / university" class="rounded-sm text-light-primary focus:ring-light-primary">School / university</label>
+                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Personal interest" class="rounded-sm text-light-primary focus:ring-light-primary">Personal interest / travel</label>
+                  </div>
+                </div>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">Preferred class time</span>
+                  <select name="schedule" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="Weekday evenings">Weekday evenings</option>
+                    <option value="Weekday daytime">Weekday daytime</option>
+                    <option value="Weekends">Weekends</option>
+                    <option value="Flexible">Flexible</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">Referred by</span>
+                  <input name="referred_by" type="text" placeholder="Name of the friend who referred you (optional)" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">Anything else we should know?</span>
+                  <textarea name="notes" rows="4" placeholder="Exam date, previous French classes, accessibility needs…" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+                </label>
+              </fieldset>
+
+              <!-- Consent + Submit -->
+              <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+                <label class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <input type="checkbox" name="consent" required class="mt-1 rounded-sm text-light-primary focus:ring-light-primary">
+                  <span>I agree that NOFI may contact me by phone or email about my registration. <span class="text-light-secondary">*</span></span>
+                </label>
+                <span id="consent-error" class="hidden font-body text-label-sm text-light-error">Please agree so we can contact you.</span>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant">* Required</span>
+                  <button id="submit-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-60 disabled:cursor-wait">
+                    <span id="submit-label">Submit registration</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  </button>
+                </div>
+                <p id="submit-error" role="alert" class="hidden rounded-md bg-light-error-container text-light-on-error-container p-gutter-md font-body text-body-md"></p>
+              </div>
+            </form>
+
+            <!-- Success state -->
+            <div id="register-success" class="hidden flex-col outline-none gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl" role="status" tabindex="-1">
+              <span class="material-symbols-outlined text-[40px] text-light-secondary" aria-hidden="true">check_circle</span>
+              <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">Merci, <span id="success-name"></span>!</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant">We’ve received your registration for <strong id="success-program" class="text-light-primary"></strong>. A NOFI instructor will contact you within two business days to confirm your placement and schedule.</p>
+              <div class="flex flex-wrap gap-gutter-md">
+                <a href="../nofi-home/HomeOverview.html" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-lg py-gutter-md font-body text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Back to Overview</a>
+                <a href="../nofi-catalog/ProgramsCatalog.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg hover:bg-light-primary transition-colors duration-state-change">Browse programs</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-28">
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-light-primary">What happens next</h2>
+              <ol class="flex flex-col gap-gutter-md">
+                <li class="flex gap-gutter-sm">
+                  <span class="shrink-0 font-mono text-mono-md text-light-secondary">01</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">We review your registration and reach out within two business days.</span>
+                </li>
+                <li class="flex gap-gutter-sm">
+                  <span class="shrink-0 font-mono text-mono-md text-light-secondary">02</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">A 20-minute placement chat with a native French instructor.</span>
+                </li>
+                <li class="flex gap-gutter-sm">
+                  <span class="shrink-0 font-mono text-mono-md text-light-secondary">03</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">You receive your class schedule and start on <span class="font-mono text-mono-md text-light-primary">September 9</span>.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md">Prefer to talk?</h2>
+              <a href="tel:2269776193" class="font-mono text-mono-md underline underline-offset-4 hover:text-light-on-primary-container">(226) 977-6193</a>
+              <a href="mailto:nofissm@gmail.com" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-primary text-light-on-primary py-section px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="inline-block bg-light-surface-container-lowest rounded-sm p-gutter-sm w-fit">
+            <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-10 w-auto object-contain">
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container max-w-sm text-pretty">
+            Northern Ontario French Institute — La langue, La culture, L’avenir. Standard A1–C2 classes and DELF/TCF/TEF preparation in person and online.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact, Office &amp; Socials</h3>
+          <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container underline underline-offset-4 hover:text-light-on-primary">(226) 977-6193</a>
+          <a href="mailto:nofissm@gmail.com" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">[OFFICE STREET ADDRESS, NORTHERN ONTARIO] • [MAP LINK]</p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Instagram</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Facebook</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">LinkedIn</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">TikTok</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex items-center gap-gutter-md">
+          <div class="bg-light-surface-container-lowest p-gutter-xs rounded-sm shrink-0">
+            <img src="../assets/qr-register.png" alt="Scan to register for NOFI" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Scan to Register</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container">Opens Registration Form</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('register-form');
+      var success = document.getElementById('register-success');
+      var programSelect = form.elements.program;
+      // English program names, captured before the language switch can change them
+      var programNames = {};
+      Array.prototype.forEach.call(programSelect.options, function (o) { programNames[o.value] = o.text; });
+
+      // Preselect program from ?program=… (used by catalog "Register" links)
+      var wanted = new URLSearchParams(window.location.search).get('program');
+      if (wanted && programSelect.querySelector('option[value="' + wanted + '"]')) {
+        programSelect.value = wanted;
+      }
+
+      // A1 package picker — only shown when the A1 program is chosen
+      var packageField = document.getElementById('package-field');
+      var wantedPackage = new URLSearchParams(window.location.search).get('package');
+      if (wantedPackage && form.elements['package'].querySelector('option[value="' + wantedPackage + '"]')) {
+        form.elements['package'].value = wantedPackage;
+      }
+      function syncPackage() {
+        var show = programSelect.value === 'a1';
+        packageField.classList.toggle('hidden', !show);
+        packageField.classList.toggle('flex', show);
+        if (!show) form.elements['package'].value = '';
+      }
+      programSelect.addEventListener('change', syncPackage);
+      syncPackage();
+
+      function setError(field, show) {
+        var label = field.closest('label');
+        var msg = label && label.querySelector('.error');
+        if (msg) msg.classList.toggle('hidden', !show);
+        field.classList.toggle('border-light-error', show);
+        field.setAttribute('aria-invalid', show ? 'true' : 'false');
+      }
+
+      form.querySelectorAll('.field').forEach(function (f) {
+        f.addEventListener('input', function () { if (f.checkValidity()) setError(f, false); });
+        f.addEventListener('change', function () { if (f.checkValidity()) setError(f, false); });
+      });
+      form.querySelectorAll('input[name="format"]').forEach(function (r) {
+        r.addEventListener('change', function () { document.getElementById('format-error').classList.add('hidden'); });
+      });
+      form.elements.consent.addEventListener('change', function () {
+        document.getElementById('consent-error').classList.toggle('hidden', form.elements.consent.checked);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var firstBad = null;
+        ['name', 'email', 'phone', 'program'].forEach(function (n) {
+          var f = form.elements[n];
+          var bad = !f.value.trim() || !f.checkValidity();
+          setError(f, bad);
+          if (bad && !firstBad) firstBad = f;
+        });
+        var formatOk = !!form.querySelector('input[name="format"]:checked');
+        document.getElementById('format-error').classList.toggle('hidden', formatOk);
+        if (!formatOk && !firstBad) firstBad = form.querySelector('input[name="format"]');
+        var consentOk = form.elements.consent.checked;
+        document.getElementById('consent-error').classList.toggle('hidden', consentOk);
+        if (!consentOk && !firstBad) firstBad = form.elements.consent;
+        if (firstBad) { firstBad.focus(); return; }
+
+        var fd = new FormData(form);
+        var data = Object.fromEntries(fd.entries());
+        data.goal = fd.getAll('goal');
+
+        var btn = document.getElementById('submit-btn');
+        var btnLabel = document.getElementById('submit-label');
+        var submitError = document.getElementById('submit-error');
+        submitError.classList.add('hidden');
+        btn.disabled = true;
+        btnLabel.textContent = 'Sending…';
+
+        function fail(message) {
+          submitError.textContent = message;
+          submitError.classList.remove('hidden');
+          btn.disabled = false;
+          btnLabel.textContent = 'Submit registration';
+        }
+
+        fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; });
+          })
+          .then(function (r) {
+            if (!r.res.ok || !r.body.ok) {
+              if (r.body.errors) {
+                ['name', 'email', 'phone', 'program'].forEach(function (n) {
+                  if (r.body.errors[n]) setError(form.elements[n], true);
+                });
+                if (r.body.errors.format) document.getElementById('format-error').classList.remove('hidden');
+                if (r.body.errors.consent) document.getElementById('consent-error').classList.remove('hidden');
+                return fail('Some details need fixing — please check the highlighted fields.');
+              }
+              return fail(r.body.error || 'Something went wrong. Please try again, or call us at (226) 977-6193.');
+            }
+            document.getElementById('success-name').textContent = data.name.trim().split(/\s+/)[0];
+            document.getElementById('success-program').textContent = programNames[programSelect.value];
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+            success.classList.add('flex');
+            success.focus();
+            window.scrollTo({ top: success.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
+          })
+          .catch(function () {
+            fail('We couldn’t reach the server. Please check your connection and try again, or call us at (226) 977-6193.');
+          });
+      });
+    })();
+  </script>
+
+  <script src="../assets/i18n.js"></script>
+</body></html>

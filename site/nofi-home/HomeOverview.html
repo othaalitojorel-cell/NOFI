@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOFI — Northern Ontario French Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001256',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B2A6B',
+        'light-on-primary-container': '#DDE1FF',
+        'light-secondary': '#BB0027',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD8',
+        'light-on-secondary-container': '#410007',
+        'light-tertiary': '#331100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#542100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1B1B20',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2F9',
+        'light-surface-container': '#EFEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E4E1E8',
+        'light-on-surface': '#1B1B20',
+        'light-surface-variant': '#E2E1EE',
+        'light-on-surface-variant': '#454650',
+        'light-outline': '#767681',
+        'light-outline-variant': '#C6C5D2',
+        'light-inverse-surface': '#303035',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#B9C3FF',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#1B2A6B',
+        'dark-primary-container': '#1B2A6B',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#FFB3B1',
+        'dark-on-secondary': '#680011',
+        'dark-secondary-container': '#92001C',
+        'dark-on-secondary-container': '#FFDAD8',
+        'dark-tertiary': '#FFB68F',
+        'dark-on-tertiary': '#542100',
+        'dark-tertiary-container': '#713713',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131317',
+        'dark-on-background': '#E4E1E8',
+        'dark-surface': '#131317',
+        'dark-surface-dim': '#131317',
+        'dark-surface-bright': '#39393E',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1B1B20',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E4E1E8',
+        'dark-surface-variant': '#454650',
+        'dark-on-surface-variant': '#C6C5D2',
+        'dark-outline': '#90909B',
+        'dark-outline-variant': '#454650',
+        'dark-inverse-surface': '#E4E1E8',
+        'dark-inverse-on-surface': '#303035',
+        'dark-inverse-primary': '#4C5A9D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..800;1,5..1200,400..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Cohort Banner -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-sm px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm">
+          Fall Cohort begins <span data-design-text-token="mono-md" class="font-mono text-mono-md">September 9</span> — In-person in Northern Ontario &amp; live online.
+        </p>
+        <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary underline underline-offset-4 hover:text-light-on-primary-container transition-colors duration-state-change">
+          (226) 977-6193
+        </a>
+      </div>
+    </div>
+
+    <!-- Shared Site Header -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../nofi-home/HomeOverview.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-12 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../nofi-home/HomeOverview.html" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary border-b-2 border-light-secondary pb-gutter-xs">
+            Overview
+          </a>
+          <a href="../nofi-catalog/ProgramsCatalog.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Programs
+          </a>
+          <a href="../nofi-pricing/Pricing.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Pricing
+          </a>
+          <a href="../nofi-register/RegistrationIntake.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-gutter-xs">
+            Registration
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-gutter-xs" role="group" aria-label="Language switch">
+            <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-mono text-mono-md">EN</button>
+            <button type="button" class="rounded-full text-light-on-surface-variant px-gutter-sm py-gutter-xs font-mono text-mono-md hover:text-light-primary transition-colors duration-state-change">FR</button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../nofi-register/RegistrationIntake.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Register now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero -->
+      <section class="py-section-lg px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">NORTHERN ONTARIO FRENCH INSTITUTE • FALL COHORT</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+              La langue, la culture, l’avenir.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
+              French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — classes begin September 9.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="../nofi-register/RegistrationIntake.html" data-component-id="button-primary" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Register now</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="../nofi-catalog/ProgramsCatalog.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary text-light-primary bg-light-surface-container-lowest px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">View programs &amp; fees</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cohort facts card -->
+          <aside class="lg:col-span-5 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg" aria-label="Fall cohort at a glance">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Fall Cohort at a glance</h2>
+              <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">Open</span>
+            </div>
+            <dl class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-md">
+                <dt class="font-body text-label-sm text-light-on-surface-variant">Classes start</dt>
+                <dd class="font-mono text-mono-md text-light-primary">September 9</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-md">
+                <dt class="font-body text-label-sm text-light-on-surface-variant">Levels</dt>
+                <dd class="font-mono text-mono-md text-light-primary">A1 → C2</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-md">
+                <dt class="font-body text-label-sm text-light-on-surface-variant">Format</dt>
+                <dd class="font-mono text-mono-md text-light-primary">In-person &amp; Online</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-md">
+                <dt class="font-body text-label-sm text-light-on-surface-variant">Exam prep</dt>
+                <dd class="font-mono text-mono-md text-light-primary">DELF · TCF · TEF</dd>
+              </div>
+            </dl>
+            <p class="font-body text-body-md text-light-on-surface-variant border-t border-light-outline-variant pt-gutter-md">
+              Questions? Call <a href="tel:2269776193" class="font-mono text-mono-md text-light-primary underline underline-offset-4">(226) 977-6193</a> or email <a href="mailto:nofissm@gmail.com" class="text-light-primary underline underline-offset-4">nofissm@gmail.com</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- What every program includes -->
+      <section class="py-section-lg px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <span class="font-mono text-mono-md text-light-secondary">HOW WE TEACH</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-light-primary text-balance">Standard classes, assignments, and assessments — in every program.</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[32px] text-light-secondary" aria-hidden="true">school</span>
+              <h3 class="font-title text-title-md text-light-primary">Live classes</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Small groups led by native French speakers, in our Northern Ontario classroom or live online — the same curriculum either way.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[32px] text-light-secondary" aria-hidden="true">edit_note</span>
+              <h3 class="font-title text-title-md text-light-primary">Weekly assignments</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Graded reading, writing, and listening work every week, with written feedback so you know exactly what to practise next.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[32px] text-light-secondary" aria-hidden="true">fact_check</span>
+              <h3 class="font-title text-title-md text-light-primary">Progress assessments</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Structured checkpoints mapped to the CEFR scale, so you can see your level move from A1 toward C2.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CEFR pathway -->
+      <section class="py-section-lg px-page-margin bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-3xl">
+              <span class="font-mono text-mono-md text-light-secondary">YOUR PATH</span>
+              <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary text-balance">From your first “bonjour” to full fluency.</h2>
+            </div>
+            <a href="../nofi-catalog/ProgramsCatalog.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+              <span>See all programs</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+          <ol class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">A1</span>
+              <span class="font-title text-title-md text-light-primary">Discovery</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Greetings, pronunciation, everyday words.</span>
+            </li>
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">A2</span>
+              <span class="font-title text-title-md text-light-primary">Elementary</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Past &amp; future, simple workplace talk.</span>
+            </li>
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">B1</span>
+              <span class="font-title text-title-md text-light-primary">Threshold</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Handle most daily situations with ease.</span>
+            </li>
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">B2</span>
+              <span class="font-title text-title-md text-light-primary">Independent</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Argue a point, work in French.</span>
+            </li>
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">C1</span>
+              <span class="font-title text-title-md text-light-primary">Advanced</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Academic writing, nuanced debate.</span>
+            </li>
+            <li class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <span class="w-fit rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">C2</span>
+              <span class="font-title text-title-md text-light-primary">Mastery</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Near-native precision and style.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Exam preparation -->
+      <section class="py-section-lg px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-light-secondary">EXAM PREPARATION</span>
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary text-balance">Ready for DELF, TCF, and TEF.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Whether you need a diploma, a university admission, or CLB points for Canadian immigration, our prep courses train you on the real exam format.</p>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="w-fit rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">DELF</span>
+              <h3 class="font-title text-title-md text-light-primary">Official diploma</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">B1 / B2 intensive with timed mock exams and rubric-based oral feedback.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="w-fit rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">TCF</span>
+              <h3 class="font-title text-title-md text-light-primary">TCF Canada</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Timed listening and reading drills plus structured essay templates.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="w-fit rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-mono text-mono-md">TEF</span>
+              <h3 class="font-title text-title-md text-light-primary">TEF Canada</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Oral simulations and strategy focused on reaching CLB 7+.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to join -->
+      <section class="py-section-lg px-page-margin bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <span class="font-mono text-mono-md text-light-secondary">HOW TO JOIN</span>
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">Three steps to your first class.</h2>
+          </div>
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <li class="flex gap-gutter-md">
+              <span class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">01</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-primary">Register online</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Fill in the short registration form, or scan the QR code on our posters.</p>
+              </div>
+            </li>
+            <li class="flex gap-gutter-md">
+              <span class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">02</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-primary">Placement check</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">A 20-minute chat with a native instructor confirms the right level for you.</p>
+              </div>
+            </li>
+            <li class="flex gap-gutter-md">
+              <span class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">03</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-primary">Start September 9</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Join your cohort in person or online and begin your weekly classes.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="py-section px-page-margin bg-light-surface">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg rounded-lg bg-light-primary-container p-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-md text-light-on-primary">Seats for the September 9 cohort are limited.</h2>
+            <p class="font-body text-body-md text-light-on-primary-container">Save your spot today — we’ll contact you to confirm your level and schedule.</p>
+          </div>
+          <a href="../nofi-register/RegistrationIntake.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-lowest hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary shrink-0">
+            <span>Register now</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-primary text-light-on-primary py-section px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="inline-block bg-light-surface-container-lowest rounded-sm p-gutter-sm w-fit">
+            <img src="../assets/nofi-logo.png" alt="NOFI — Northern Ontario French Institute" class="h-10 w-auto object-contain">
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container max-w-sm text-pretty">
+            Northern Ontario French Institute — La langue, La culture, L’avenir. Standard A1–C2 classes and DELF/TCF/TEF preparation in person and online.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact, Office &amp; Socials</h3>
+          <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container underline underline-offset-4 hover:text-light-on-primary">(226) 977-6193</a>
+          <a href="mailto:nofissm@gmail.com" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">[OFFICE STREET ADDRESS, NORTHERN ONTARIO] • [MAP LINK]</p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Instagram</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Facebook</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">LinkedIn</a>
+            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">TikTok</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex items-center gap-gutter-md">
+          <div class="bg-light-surface-container-lowest p-gutter-xs rounded-sm shrink-0">
+            <img src="../assets/qr-register.png" alt="Scan to register for NOFI" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Scan to Register</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container">Opens Registration Form</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </div>
+
+
+  <script src="../assets/i18n.js"></script>
+</body></html>
