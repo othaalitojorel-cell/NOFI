@@ -13,8 +13,8 @@
 
   var FR = {
     // ---- Shared header / footer ----
-    'Fall Cohort begins': 'La session d’automne commence le',
-    'September 9': '9 septembre',
+    'Winter Cohort begins': 'La session d’hiver commence le',
+    'January 4, 2027': '4 janvier 2027',
     '— In-person in Northern Ontario & live online.': '— en personne dans le Nord de l’Ontario et en direct en ligne.',
     'NOFI — Northern Ontario French Institute': 'NOFI — Institut français du Nord de l’Ontario',
     'Primary': 'Navigation principale',
@@ -32,12 +32,12 @@
     'Opens Registration Form': 'Ouvre le formulaire d’inscription',
 
     // ---- Home ----
-    'NORTHERN ONTARIO FRENCH INSTITUTE • FALL COHORT': 'INSTITUT FRANÇAIS DU NORD DE L’ONTARIO • SESSION D’AUTOMNE',
-    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — classes begin September 9.':
-      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne dans le Nord de l’Ontario ou en direct en ligne — les cours commencent le 9 septembre.',
+    'NORTHERN ONTARIO FRENCH INSTITUTE • WINTER COHORT': 'INSTITUT FRANÇAIS DU NORD DE L’ONTARIO • SESSION D’HIVER',
+    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — classes begin January 4, 2027.':
+      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne dans le Nord de l’Ontario ou en direct en ligne — les cours commencent le 4 janvier 2027.',
     'View programs & fees': 'Voir les programmes et frais',
-    'Fall cohort at a glance': 'La session d’automne en bref',
-    'Fall Cohort at a glance': 'La session d’automne en bref',
+    'Winter cohort at a glance': 'La session d’hiver en bref',
+    'Winter Cohort at a glance': 'La session d’hiver en bref',
     'Open': 'Ouvert',
     'Classes start': 'Début des cours',
     'Levels': 'Niveaux',
@@ -86,13 +86,13 @@
     'Fill in the short registration form, or scan the QR code on our posters.': 'Remplissez le court formulaire d’inscription ou balayez le code QR de nos affiches.',
     'Placement check': 'Test de classement',
     'A 20-minute chat with a native instructor confirms the right level for you.': 'Une conversation de 20 minutes avec un ou une enseignante native confirme le bon niveau pour vous.',
-    'Start September 9': 'Début le 9 septembre',
+    'Start January 4': 'Début le 4 janvier',
     'Join your cohort in person or online and begin your weekly classes.': 'Rejoignez votre groupe en personne ou en ligne et commencez vos cours hebdomadaires.',
-    'Seats for the September 9 cohort are limited.': 'Les places pour la session du 9 septembre sont limitées.',
+    'Seats for the January 4 cohort are limited.': 'Les places pour la session du 4 janvier sont limitées.',
     'Save your spot today — we’ll contact you to confirm your level and schedule.': 'Réservez votre place dès aujourd’hui — nous vous contacterons pour confirmer votre niveau et votre horaire.',
 
     // ---- Programs catalog ----
-    'ACADEMIC CATALOG • SEPTEMBER 9 COHORT': 'CATALOGUE DES COURS • SESSION DU 9 SEPTEMBRE',
+    'ACADEMIC CATALOG • JANUARY 4 COHORT': 'CATALOGUE DES COURS • SESSION DU 4 JANVIER',
     'CEFR A1–C2 Courses & DELF / TCF / TEF Preparation': 'Cours CECR A1–C2 et préparation au DELF / TCF / TEF',
     'Every NOFI program combines live instruction from native French speakers, weekly graded assignments, and structured progress assessments.':
       'Chaque programme NOFI combine un enseignement en direct par des francophones natifs, des devoirs notés chaque semaine et des évaluations structurées des progrès.',
@@ -105,7 +105,7 @@
       'Acquérez la prononciation essentielle, la conversation au présent et le vocabulaire courant grâce à des devoirs hebdomadaires guidés.',
     '12 weeks': '12 semaines',
     '8 weeks': '8 semaines',
-    'Starts Sep 9': 'Début le 9 sept.',
+    'Starts Jan 4': 'Début le 4 janvier',
     'Register for A1': 'S’inscrire au A1',
     'French A2 — Elementary': 'Français A2 — Élémentaire',
     'Narrate past and future events, handle workplace interactions, and complete bi-weekly listening and writing assessments.':
@@ -131,13 +131,13 @@
     'CLB 7+ Focus': 'Objectif NCLC 7+',
     'Enroll in TCF/TEF': 'S’inscrire au TCF/TEF',
     'Unsure whether to start at A2, B1, or Exam Prep?': 'Vous hésitez entre A2, B1 ou la préparation aux examens?',
-    'Book a 20-minute diagnostic assessment with a native French instructor before the September 9 cohort begins.':
-      'Réservez une évaluation diagnostique de 20 minutes avec un ou une enseignante francophone native avant le début de la session du 9 septembre.',
+    'Book a 20-minute diagnostic assessment with a native French instructor before the January 4 cohort begins.':
+      'Réservez une évaluation diagnostique de 20 minutes avec un ou une enseignante francophone native avant le début de la session du 4 janvier.',
     'Book Placement Assessment': 'Réserver un test de classement',
 
     // ---- Registration ----
-    'REGISTRATION • SEPTEMBER 9 COHORT': 'INSCRIPTION • SESSION DU 9 SEPTEMBRE',
-    'Register for the Fall Cohort': 'Inscription à la session d’automne',
+    'REGISTRATION • JANUARY 4 COHORT': 'INSCRIPTION • SESSION DU 4 JANVIER',
+    'Register for the Winter Cohort': 'Inscription à la session d’hiver',
     'Tell us a little about yourself and your goals. A NOFI instructor will contact you within two business days to confirm your level, schedule, and fees.':
       'Parlez-nous un peu de vous et de vos objectifs. Un membre de l’équipe enseignante de NOFI vous contactera d’ici deux jours ouvrables pour confirmer votre niveau, votre horaire et les frais.',
     'Your details': 'Vos coordonnées',
@@ -285,7 +285,7 @@
     // ---- Page titles ----
     'NOFI — Program Pricing': 'NOFI — Tarifs des programmes',
     'NOFI — A1–C2 & DELF/TCF/TEF Catalog': 'NOFI — Catalogue A1–C2 et DELF/TCF/TEF',
-    'NOFI — Register for the Fall Cohort': 'NOFI — Inscription à la session d’automne'
+    'NOFI — Register for the Winter Cohort': 'NOFI — Inscription à la session d’hiver'
   };
 
   // Text that is built by page scripts with a number in it.
