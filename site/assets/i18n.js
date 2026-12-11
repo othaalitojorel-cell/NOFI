@@ -105,6 +105,7 @@
       'Acquérez la prononciation essentielle, la conversation au présent et le vocabulaire courant grâce à des devoirs hebdomadaires guidés.',
     '12 weeks': '12 semaines',
     '8 weeks': '8 semaines',
+    '6–12 weeks': '6 à 12 semaines',
     'Starts Jan 4': 'Début le 4 janvier',
     'Register for A1': 'S’inscrire au A1',
     'French A2 — Elementary': 'Français A2 — Élémentaire',
