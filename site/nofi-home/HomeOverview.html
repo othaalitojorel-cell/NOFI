@@ -3,9 +3,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOFI — Northern Ontario French Institute</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="../assets/motion.css">
+  <script>/* motion-gate: play the hero entrance once per page per visit */try{var k='nofi-seen:'+location.pathname;if(sessionStorage.getItem(k))document.documentElement.classList.add('nofi-seen');else sessionStorage.setItem(k,'1')}catch(e){}</script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
+  future: { hoverOnlyWhenSupported: true },
   darkMode: 'class',
   theme: {
     extend: {

@@ -1,0 +1,69 @@
+/* NOFI — motion & interaction polish.
+   Principles: animate only transform/opacity, ease-out for things that enter,
+   keep UI motion under 300ms, give every pressable thing press feedback,
+   and respect prefers-reduced-motion. */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* ---------- Touch & mobile ---------- */
+a, button, label, summary, select, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no double-tap-zoom delay on taps */
+}
+
+/* iOS zooms the page when a field under 16px gets focus. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+
+/* ---------- Press feedback ---------- */
+a.rounded-full, button:not([data-nomotion]), label.chip {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, transform;
+  transition-duration: 150ms, 150ms, 150ms, 150ms, 150ms, 150ms, 160ms;
+  transition-timing-function: ease, ease, ease, ease, ease, ease, var(--ease-out);
+}
+a.rounded-full:active, button:not(:disabled):active, label.chip:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero entrance (plays once per visit, see motion-gate in <head>) ---------- */
+@keyframes nofi-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+html:not(.nofi-seen) main > section:first-child :has(> h1) > * {
+  animation: nofi-enter 500ms var(--ease-out) both;
+}
+html:not(.nofi-seen) main > section:first-child :has(> h1) > :nth-child(2) { animation-delay: 60ms; }
+html:not(.nofi-seen) main > section:first-child :has(> h1) > :nth-child(3) { animation-delay: 110ms; }
+html:not(.nofi-seen) main > section:first-child :has(> h1) > :nth-child(n+4) { animation-delay: 150ms; }
+html:not(.nofi-seen) main > section:first-child aside {
+  animation: nofi-enter 600ms var(--ease-out) 180ms both;
+}
+
+/* ---------- FAQ answers fade in when opened ---------- */
+@keyframes nofi-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+details[open] > :not(summary) {
+  animation: nofi-reveal 220ms var(--ease-out);
+}
+details > summary .material-symbols-outlined {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* ---------- Form: things that appear after an action ---------- */
+#package-field:not(.hidden),
+#register-success:not(.hidden),
+#submit-error:not(.hidden):not(:empty) {
+  animation: nofi-enter 300ms var(--ease-out);
+}
+
+/* ---------- Reduced motion: keep fades, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes nofi-enter { from { opacity: 0; } }
+  @keyframes nofi-reveal { from { opacity: 0; } }
+  a.rounded-full:active, button:not(:disabled):active, label.chip:active { transform: none; }
+}
