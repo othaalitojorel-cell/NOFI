@@ -16,6 +16,8 @@
     'Winter Cohort begins': 'La session d’hiver commence le',
     'January 4, 2027': '4 janvier 2027',
     '— In-person in Northern Ontario & live online.': '— en personne dans le Nord de l’Ontario et en direct en ligne.',
+    '— new groups every two weeks until March 15. In person in Northern Ontario & live online.':
+      '— un nouveau groupe toutes les deux semaines jusqu’au 15 mars. En personne dans le Nord de l’Ontario et en direct en ligne.',
     'NOFI — Northern Ontario French Institute': 'NOFI — Institut français du Nord de l’Ontario',
     'Primary': 'Navigation principale',
     'Overview': 'Accueil',
@@ -288,6 +290,25 @@
     'NOFI — A1–C2 & DELF/TCF/TEF Catalog': 'NOFI — Catalogue A1–C2 et DELF/TCF/TEF',
     'NOFI — Register for the Winter Cohort': 'NOFI — Inscription à la session d’hiver',
     'NOFI — Privacy Policy': 'NOFI — Politique de confidentialité',
+
+    // ---- Start dates ----
+    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — the first groups start January 4, 2027, with new groups every two weeks until March 15.':
+      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne dans le Nord de l’Ontario ou en direct en ligne — les premiers groupes commencent le 4 janvier 2027, puis un nouveau groupe toutes les deux semaines jusqu’au 15 mars.',
+    'Start dates': 'Dates de début',
+    'Jan 4 → Mar 15, 2027': '4 janv. → 15 mars 2027',
+    'Start on your date': 'Commencez à la date choisie',
+    'Seats in each group are limited.': 'Les places dans chaque groupe sont limitées.',
+    'From Jan 4': 'Dès le 4 janvier',
+    'Book a 20-minute diagnostic assessment with a native French instructor before your group begins.':
+      'Réservez une évaluation diagnostique de 20 minutes avec un ou une enseignante francophone native avant le début de votre groupe.',
+    'Preferred start date': 'Date de début souhaitée',
+    'New groups start every two weeks.': 'Un nouveau groupe commence toutes les deux semaines.',
+    'January 18, 2027': '18 janvier 2027',
+    'February 1, 2027': '1er février 2027',
+    'February 15, 2027': '15 février 2027',
+    'March 1, 2027': '1er mars 2027',
+    'March 15, 2027': '15 mars 2027',
+    'You receive your class schedule and start on the date you chose.': 'Vous recevez votre horaire et commencez à la date choisie.',
 
     // ---- Privacy ----
     'Privacy Policy': 'Politique de confidentialité',

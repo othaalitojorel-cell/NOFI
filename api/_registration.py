@@ -32,9 +32,11 @@ LEVELS = {"", "Beginner", "A1", "A2", "B1", "B2", "C1", "C2", "Not sure"}
 FORMATS = {"In-person", "Online"}
 GOALS = {"Work / career", "Immigration (CLB)", "School / university", "Personal interest"}
 SCHEDULES = {"Weekday evenings", "Weekday daytime", "Weekends", "Flexible"}
+START_DATES = ["January 4, 2027", "January 18, 2027", "February 1, 2027", "February 15, 2027",
+               "March 1, 2027", "March 15, 2027"]
 PACKAGES = {"": "", "essentiel": "Essentiel ($300)", "intensif": "Intensif ($400)", "immersion": "Immersion ($600)"}
 FIELDS = ["submitted_at", "name", "email", "phone", "city", "program", "package", "level",
-          "format", "goals", "schedule", "referred_by", "notes"]
+          "format", "goals", "schedule", "referred_by", "notes", "start_date"]
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 csv_lock = threading.Lock()
@@ -73,6 +75,7 @@ def validate(payload):
         "level": clean(payload.get("level"), 20),
         "format": clean(payload.get("format"), 20),
         "schedule": clean(payload.get("schedule"), 40),
+        "start_date": clean(payload.get("start_date"), 40),
         "notes": clean(payload.get("notes"), 2000),
         "package": clean(payload.get("package"), 20),
         "referred_by": one_line(clean(payload.get("referred_by"), 120)),
@@ -97,6 +100,8 @@ def validate(payload):
         rec["level"] = ""
     if rec["schedule"] not in SCHEDULES:
         rec["schedule"] = ""
+    if rec["start_date"] not in START_DATES:
+        rec["start_date"] = START_DATES[0]
     if payload.get("consent") not in ("on", True, "true"):
         errors["consent"] = "Consent is required."
 
@@ -140,7 +145,8 @@ def send_email(rec):
     labels = [("Submitted", "submitted_at"), ("Name", "name"), ("Email", "email"),
               ("Phone", "phone"), ("City / Town", "city"), ("Program", "program"), ("A1 package", "package"),
               ("Current level", "level"), ("Format", "format"), ("Goals", "goals"),
-              ("Preferred time", "schedule"), ("Referred by", "referred_by"), ("Notes", "notes")]
+              ("Start date", "start_date"), ("Preferred time", "schedule"), ("Referred by", "referred_by"),
+              ("Notes", "notes")]
     body = "\n".join("%s: %s" % (label, rec.get(key) or "—") for label, key in labels)
     msg.set_content("A new registration came in from the NOFI website.\n\n" + body +
                     "\n\nReply to this email to answer the student directly.\n")

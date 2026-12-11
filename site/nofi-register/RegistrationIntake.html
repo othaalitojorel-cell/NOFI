@@ -154,7 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-light-primary text-light-on-primary py-gutter-sm px-page-margin">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
         <p data-design-text-token="label-sm" class="font-body text-label-sm">
-          Winter Cohort begins <span data-design-text-token="mono-md" class="font-mono text-mono-md">January 4, 2027</span> — In-person in Northern Ontario &amp; live online.
+          Winter Cohort begins <span data-design-text-token="mono-md" class="font-mono text-mono-md">January 4, 2027</span> — new groups every two weeks until March 15. In person in Northern Ontario &amp; live online.
         </p>
         <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary underline underline-offset-4 hover:text-light-on-primary-container transition-colors duration-state-change">
           (226) 977-6193
@@ -340,6 +340,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
                 <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface">Preferred start date</span>
+                  <select name="start_date" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="January 4, 2027">January 4, 2027</option>
+                    <option value="January 18, 2027">January 18, 2027</option>
+                    <option value="February 1, 2027">February 1, 2027</option>
+                    <option value="February 15, 2027">February 15, 2027</option>
+                    <option value="March 1, 2027">March 1, 2027</option>
+                    <option value="March 15, 2027">March 15, 2027</option>
+                  </select>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">New groups start every two weeks.</span>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-lg text-light-on-surface">Preferred class time</span>
                   <select name="schedule" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
                     <option value="Weekday evenings">Weekday evenings</option>
@@ -404,7 +416,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </li>
                 <li class="flex gap-gutter-sm">
                   <span class="shrink-0 font-mono text-mono-md text-light-secondary">03</span>
-                  <span class="font-body text-body-md text-light-on-surface-variant">You receive your class schedule and start on <span class="font-mono text-mono-md text-light-primary">January 4, 2027</span>.</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">You receive your class schedule and start on the date you chose.</span>
                 </li>
               </ol>
             </div>
@@ -507,6 +519,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       form.elements.consent.addEventListener('change', function () {
         document.getElementById('consent-error').classList.toggle('hidden', form.elements.consent.checked);
       });
+
+      (function () {
+        var start = new URLSearchParams(location.search).get('start');
+        var sel = form.elements.start_date;
+        if (start && sel) [].forEach.call(sel.options, function (o) { if (o.value === start) sel.value = start; });
+      })();
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();

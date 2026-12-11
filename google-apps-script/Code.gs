@@ -24,7 +24,18 @@
 
 var NOFI_EMAIL = 'nofissm@gmail.com';
 var NOFI_PHONE = '(226) 977-6193';
-var START_DATE = { en: 'January 4, 2027', fr: '4 janvier 2027' };
+// Start dates students can pick on the form (English value → French).
+var START_DATES = {
+  'January 4, 2027': '4 janvier 2027', 'January 18, 2027': '18 janvier 2027',
+  'February 1, 2027': '1er février 2027', 'February 15, 2027': '15 février 2027',
+  'March 1, 2027': '1er mars 2027', 'March 15, 2027': '15 mars 2027'
+};
+var FIRST_START = 'January 4, 2027';
+/** The student's start date in their language (the Sheet keeps the English value). */
+function startDate_(value, fr) {
+  var v = String(value || '').trim() || FIRST_START;
+  return fr ? (START_DATES[v] || v) : v;
+}
 var SHEET_NAME = 'Registrations';
 // The "NOFI Registrations" spreadsheet (from its URL). Leave '' if this script is opened from the Sheet itself.
 var SHEET_ID = '1jRTr4s-0AQv8BxsoY8gDzbfi2YK1cfhf1i60oxteciM';
@@ -35,16 +46,17 @@ var COLUMNS = [
   ['level', 'Current level'], ['format', 'Format'], ['goals', 'Goals'],
   ['schedule', 'Preferred time'], ['referred_by', 'Referred by'], ['notes', 'Notes'],
   ['lang', 'Language'], ['status', 'Status'],
-  ['class_details', 'Class details'], ['enrol_sent', 'Enrolment email sent']
+  ['class_details', 'Class details'], ['enrol_sent', 'Enrolment email sent'],
+  ['start_date', 'Start date']
 ];
 
 var STATUSES = ['New', 'Contacted', 'Placed', 'Enrolled', 'Cancelled'];
 
 // Same as email-signature/nofi-signature.html — added to every email a student receives.
-var SIGNATURE_HTML = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1b1b21;"><tr><td valign="middle" style="padding:0 18px 0 0;border-right:2px solid #BB0027;"><a href="https://www.nofissm.ca" style="text-decoration:none;"><img src="https://www.nofissm.ca/assets/nofi-logo.png" width="140" height="57" alt="NOFI — Northern Ontario French Institute" style="display:block;border:0;width:140px;height:57px;"></a></td><td valign="middle" style="padding:0 0 0 18px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:22px;font-weight:bold;color:#001256;margin:0;">L\'équipe NOFI · The NOFI Team</div><div style="font-size:12px;line-height:18px;color:#46464f;margin:0 0 8px;">Institut français du Nord de l\'Ontario · Northern Ontario French Institute</div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">T</span>&nbsp;<a href="tel:+12269776193" style="color:#1b1b21;text-decoration:none;">(226) 977-6193</a> &nbsp;&nbsp;<span style="color:#BB0027;font-weight:bold;">E</span>&nbsp;<a href="mailto:nofissm@gmail.com" style="color:#1b1b21;text-decoration:none;">nofissm@gmail.com</a></div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">W</span>&nbsp;<a href="https://www.nofissm.ca" style="color:#001256;text-decoration:underline;">nofissm.ca</a></div><div style="font-size:12px;line-height:18px;color:#001256;margin:8px 0 0;"><strong>Session d\'hiver · Winter Cohort — 4 janvier / January 4, 2027.</strong> <a href="https://www.nofissm.ca/nofi-register/RegistrationIntake.html" style="color:#BB0027;font-weight:bold;text-decoration:underline;">Inscription · Register</a></div><div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:12px;line-height:18px;color:#46464f;margin:4px 0 0;">La langue, la culture, l\'avenir.</div></td></tr></table>';
+var SIGNATURE_HTML = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1b1b21;"><tr><td valign="middle" style="padding:0 18px 0 0;border-right:2px solid #BB0027;"><a href="https://www.nofissm.ca" style="text-decoration:none;"><img src="https://www.nofissm.ca/assets/nofi-logo.png" width="140" height="57" alt="NOFI — Northern Ontario French Institute" style="display:block;border:0;width:140px;height:57px;"></a></td><td valign="middle" style="padding:0 0 0 18px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:22px;font-weight:bold;color:#001256;margin:0;">L\'équipe NOFI · The NOFI Team</div><div style="font-size:12px;line-height:18px;color:#46464f;margin:0 0 8px;">Institut français du Nord de l\'Ontario · Northern Ontario French Institute</div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">T</span>&nbsp;<a href="tel:+12269776193" style="color:#1b1b21;text-decoration:none;">(226) 977-6193</a> &nbsp;&nbsp;<span style="color:#BB0027;font-weight:bold;">E</span>&nbsp;<a href="mailto:nofissm@gmail.com" style="color:#1b1b21;text-decoration:none;">nofissm@gmail.com</a></div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">W</span>&nbsp;<a href="https://www.nofissm.ca" style="color:#001256;text-decoration:underline;">nofissm.ca</a></div><div style="font-size:12px;line-height:18px;color:#001256;margin:8px 0 0;"><strong>Session d\'hiver · Winter Cohort — dès le 4 janvier / from January 4, 2027.</strong> <a href="https://www.nofissm.ca/nofi-register/RegistrationIntake.html" style="color:#BB0027;font-weight:bold;text-decoration:underline;">Inscription · Register</a></div><div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:12px;line-height:18px;color:#46464f;margin:4px 0 0;">La langue, la culture, l\'avenir.</div></td></tr></table>';
 var SIGNATURE_TEXT = '\n--\nL’équipe NOFI · The NOFI Team\nInstitut français du Nord de l’Ontario · Northern Ontario French Institute\n' +
   'T (226) 977-6193  E nofissm@gmail.com  W nofissm.ca\n' +
-  'Session d’hiver · Winter Cohort — 4 janvier / January 4, 2027\nInscription · Register: https://www.nofissm.ca/nofi-register/RegistrationIntake.html';
+  'Session d’hiver · Winter Cohort — dès le 4 janvier / from January 4, 2027\nInscription · Register: https://www.nofissm.ca/nofi-register/RegistrationIntake.html';
 
 /** Send an email to a student: the message as plain text and as HTML, followed by the NOFI signature. */
 function sendToStudent_(to, subject, text) {
@@ -71,7 +83,10 @@ function doPost(e) {
 
     lock.waitLock(20000);
     var sheet = getSheet_();
-    sheet.appendRow(COLUMNS.map(function (c) { return cell_(rec[c[0]]); }));
+    var headers = headers_(sheet);
+    var byHeader = {};
+    COLUMNS.forEach(function (c) { byHeader[c[1]] = rec[c[0]]; });
+    sheet.appendRow(headers.map(function (h) { return cell_(byHeader[h]); }));
     lock.releaseLock();
 
     notifyNofi_(rec);
@@ -81,6 +96,19 @@ function doPost(e) {
     console.error(err);
     return reply_({ ok: false, error: String(err) });
   }
+}
+
+/** Header row; adds any column from COLUMNS that the Sheet doesn't have yet, at the end. */
+function headers_(sheet) {
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  COLUMNS.forEach(function (c) {
+    if (headers.indexOf(c[1]) === -1) {
+      headers.push(c[1]);
+      sheet.getRange(1, headers.length).setValue(c[1])
+        .setFontWeight('bold').setBackground('#001256').setFontColor('#ffffff');
+    }
+  });
+  return headers;
 }
 
 /** Visiting the URL in a browser just shows that the script is running. */
@@ -135,7 +163,7 @@ function confirmStudent_(rec) {
       'Prochaines étapes :\n' +
       '1. Un ou une enseignante de NOFI vous contactera d’ici deux jours ouvrables.\n' +
       '2. Un court appel de placement de 20 minutes pour confirmer votre niveau, votre horaire et les frais.\n' +
-      '3. Les cours commencent le ' + START_DATE.fr + '.\n\n' +
+      '3. Votre groupe commence le ' + startDate_(rec.start_date, true) + '.\n\n' +
       'Des questions ? Répondez simplement à ce courriel ou appelez-nous au ' + NOFI_PHONE + '.\n\n' +
       'À bientôt,\nL’équipe NOFI'
     : 'Hi ' + first + ',\n\n' +
@@ -144,7 +172,7 @@ function confirmStudent_(rec) {
       'What happens next:\n' +
       '1. A NOFI instructor will contact you within two business days.\n' +
       '2. A short 20-minute placement call to confirm your level, schedule and fees.\n' +
-      '3. Classes begin ' + START_DATE.en + '.\n\n' +
+      '3. Your group starts ' + startDate_(rec.start_date, false) + '.\n\n' +
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
       'À bientôt,\nThe NOFI team';
   sendToStudent_(rec.email, subject, body);
@@ -155,14 +183,7 @@ function confirmStudent_(rec) {
 /** Run once from the Apps Script editor (Run ▸ setupEnrolment). Safe to run again. */
 function setupEnrolment() {
   var sheet = getSheet_();
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  COLUMNS.forEach(function (c) {
-    if (headers.indexOf(c[1]) === -1) {
-      headers.push(c[1]);
-      sheet.getRange(1, headers.length).setValue(c[1])
-        .setFontWeight('bold').setBackground('#001256').setFontColor('#ffffff');
-    }
-  });
+  var headers = headers_(sheet);
   var statusCol = headers.indexOf('Status') + 1;
   var rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(true).build();
   sheet.getRange(2, statusCol, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
@@ -213,14 +234,14 @@ function enrolStudent_(r) {
   var body = fr
     ? 'Bonjour ' + first + ',\n\n' +
       'Bonne nouvelle : votre place est confirmée à l’Institut français du Nord de l’Ontario (NOFI) !\n\n' +
-      'Programme : ' + program + '\nFormat : ' + format + '\nDébut des cours : ' + START_DATE.fr + '\n' +
+      'Programme : ' + program + '\nFormat : ' + format + '\nDébut des cours : ' + startDate_(r['Start date'], true) + '\n' +
       (details ? 'Détails du cours : ' + details + '\n' : '') + '\n' +
       (details ? '' : 'Votre enseignant ou enseignante vous enverra l’horaire et le lieu (ou le lien) avant le premier cours.\n\n') +
       'Des questions ? Répondez simplement à ce courriel ou appelez-nous au ' + NOFI_PHONE + '.\n\n' +
       'Au plaisir de vous voir en classe,\nL’équipe NOFI'
     : 'Hi ' + first + ',\n\n' +
       'Good news: your place at the Northern Ontario French Institute (NOFI) is confirmed!\n\n' +
-      'Program: ' + program + '\nFormat: ' + format + '\nClasses begin: ' + START_DATE.en + '\n' +
+      'Program: ' + program + '\nFormat: ' + format + '\nClasses begin: ' + startDate_(r['Start date'], false) + '\n' +
       (details ? 'Class details: ' + details + '\n' : '') + '\n' +
       (details ? '' : 'Your instructor will send you the schedule and location (or link) before the first class.\n\n') +
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
