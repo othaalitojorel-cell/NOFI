@@ -10,6 +10,7 @@ import re
 import smtplib
 import ssl
 import threading
+import urllib.request
 from datetime import datetime
 from email.message import EmailMessage
 
@@ -75,6 +76,7 @@ def validate(payload):
         "notes": clean(payload.get("notes"), 2000),
         "package": clean(payload.get("package"), 20),
         "referred_by": one_line(clean(payload.get("referred_by"), 120)),
+        "lang": "fr" if payload.get("lang") == "fr" else "en",
     }
     goals = payload.get("goal") or []
     if not isinstance(goals, list):
@@ -144,9 +146,29 @@ def send_email(rec):
                     "\n\nReply to this email to answer the student directly.\n")
 
     with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=20) as smtp:
-        smtp.login(user, os.environ["NOFI_SMTP_PASSWORD"])
+        smtp.login(user, "".join(os.environ["NOFI_SMTP_PASSWORD"].split()))
         smtp.send_message(msg)
 
+
+
+def sheet_configured():
+    return bool(os.environ.get("NOFI_SHEET_WEBHOOK"))
+
+
+def send_to_sheet(rec):
+    """POST the record to the Google Apps Script web app (adds a Sheet row + sends emails)."""
+    data = json.dumps(rec).encode("utf-8")
+    req = urllib.request.Request(os.environ["NOFI_SHEET_WEBHOOK"].strip(), data=data, method="POST",
+                                 headers={"Content-Type": "application/json"})
+    # Apps Script answers with a redirect to the result; urllib follows it with a GET.
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        body = resp.read().decode("utf-8", "replace")
+    try:
+        result = json.loads(body)
+    except ValueError:
+        raise RuntimeError("Unexpected reply from Google: %s" % body[:200])
+    if not result.get("ok"):
+        raise RuntimeError("Google script error: %s" % result.get("error"))
 
 
 def on_vercel():
@@ -156,8 +178,9 @@ def on_vercel():
 def handle_registration(raw_body, log=print):
     """Validate, store and/or email one registration. Returns (http_status, json_dict).
 
-    On your computer: saved to data/registrations.csv, plus an email if configured.
-    On Vercel (no lasting disk): the email is the only record, so it must succeed.
+    On your computer: always saved to data/registrations.csv.
+    If NOFI_SHEET_WEBHOOK is set: also sent to the Google Sheet script, which emails NOFI
+    and the student. On Vercel (no lasting disk) the Sheet must succeed.
     """
     if not raw_body or len(raw_body) > MAX_BODY:
         return 400, {"ok": False, "error": "Invalid request size."}
@@ -167,6 +190,11 @@ def handle_registration(raw_body, log=print):
             raise ValueError
     except ValueError:
         return 400, {"ok": False, "error": "Invalid JSON."}
+
+    if clean(payload.get("website"), 200):
+        # Hidden spam-trap field: people never see it, bots fill it in. Pretend success.
+        log("Spam trap triggered; registration ignored.")
+        return 200, {"ok": True}
 
     rec, errors = validate(payload)
     if errors:
@@ -180,17 +208,26 @@ def handle_registration(raw_body, log=print):
         except OSError as exc:
             log("Could not save registration: %s" % exc)
 
+    sheet = False
+    if sheet_configured():
+        try:
+            send_to_sheet(rec)
+            sheet = True
+        except Exception as exc:
+            log("Google Sheet failed: %s" % exc)
+
     emailed = False
-    if email_configured():
+    if email_configured() and not sheet:
+        # Gmail SMTP is a fallback; the Google script already emails NOFI and the student.
         try:
             send_email(rec)
             emailed = True
         except Exception as exc:
             log("Email failed: %s" % exc)
-    elif on_vercel():
-        log("Email is not configured on Vercel (set NOFI_SMTP_USER and NOFI_SMTP_PASSWORD).")
 
-    if not (saved or emailed):
+    if on_vercel() and not (sheet_configured() or email_configured()):
+        log("Nothing configured on Vercel: set NOFI_SHEET_WEBHOOK.")
+    if not (saved or sheet or emailed):
         return 503, {"ok": False, "error": "Registration is temporarily unavailable. Please call us at (226) 977-6193."}
-    log("Registration received: %s (%s) saved=%s emailed=%s" % (rec["name"], rec["program"], saved, emailed))
-    return 200, {"ok": True, "emailed": emailed}
+    log("Registration received: %s (%s) csv=%s sheet=%s emailed=%s" % (rec["name"], rec["program"], saved, sheet, emailed))
+    return 200, {"ok": True}

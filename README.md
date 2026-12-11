@@ -11,11 +11,19 @@ Then open http://localhost:8000. Press Ctrl+C in Terminal to stop it.
 
 ## Registrations
 
-- Every registration is saved to `data/registrations.csv` (opens in Excel / Numbers / Google Sheets).
-- To also get an **email** for each one, copy `.env.example` to `.env` and put a Gmail
-  App password in it (instructions inside the file), then restart the server.
-  The server prints "Email notifications ON" when it's set up.
-- Replying to the notification email replies straight to the student.
+Each registration is checked by the site, then sent to a **Google Apps Script** attached to the
+"NOFI Registrations" Google Sheet (owned by nofissm@gmail.com). The script:
+
+- adds a row to the **Registrations** tab (with a Status column NOFI can update),
+- emails nofissm@gmail.com the details (reply goes straight to the student),
+- emails the student a confirmation in English or French, matching the site language.
+
+The script is in `google-apps-script/Code.gs`; setup steps are at the top of that file.
+Its Web app URL goes in the `NOFI_SHEET_WEBHOOK` setting (Vercel environment variable, and
+optionally `.env` on your computer). A hidden spam-trap field quietly drops bot submissions.
+
+On your computer, every registration is also saved to `data/registrations.csv`.
+Gmail SMTP (`NOFI_SMTP_USER` / `NOFI_SMTP_PASSWORD`) is still supported as a fallback, but isn't needed.
 
 ## Live site (Vercel)
 
@@ -23,18 +31,14 @@ The site is deployed on Vercel from the GitHub repo — every push to `main` red
 
 - Pages are served from `site/` (see `vercel.json`); `/` redirects to the Home page.
 - The registration form posts to `api/register.py`, a Vercel Python function.
-- Vercel has no lasting disk, so on the live site **registrations arrive by email only**.
-  In Vercel → Project → Settings → Environment Variables, add:
-  - `NOFI_SMTP_USER` — the Gmail address that sends the email
-  - `NOFI_SMTP_PASSWORD` — a Gmail App password (see `.env.example`)
-  - `NOFI_NOTIFY_TO` — where registrations go (optional)
-
-  then redeploy. Until these are set, the live form shows an error asking students to call.
+- Vercel has no lasting disk, so the live form needs `NOFI_SHEET_WEBHOOK` set
+  (Settings → Environment Variables), then a redeploy. Without it, the form asks students to call.
 
 ## Files
 
 - `site/` — the web pages (Home, Programs & Fees, Registration) and images
 - `server.py` — runs the site on your computer (Python, nothing to install)
 - `api/register.py` — the registration endpoint on Vercel; `api/_registration.py` holds the shared logic
+- `google-apps-script/Code.gs` — the Google Sheet + email script (paste into Apps Script)
 - `vercel.json` — Vercel settings
 - `code.html` — the original design export (not used by the site)

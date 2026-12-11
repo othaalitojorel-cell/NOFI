@@ -218,6 +218,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Form -->
           <div class="lg:col-span-8">
             <form id="register-form" novalidate class="flex flex-col gap-gutter-xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl">
+              <!-- Spam trap: hidden from people, bots fill it in -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </div>
 
               <!-- Step 1: Contact -->
               <fieldset class="flex flex-col gap-gutter-md">
@@ -522,6 +526,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var fd = new FormData(form);
         var data = Object.fromEntries(fd.entries());
         data.goal = fd.getAll('goal');
+        data.lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
 
         var btn = document.getElementById('submit-btn');
         var btnLabel = document.getElementById('submit-label');
