@@ -18,6 +18,13 @@ Each registration is checked by the site, then sent to a **Google Apps Script** 
 - emails nofissm@gmail.com the details (reply goes straight to the student),
 - emails the student a confirmation in English or French, matching the site language.
 
+**Enrolment confirmation.** When NOFI sets a student's **Status** to **Enrolled** (dropdown:
+New, Contacted, Placed, Enrolled, Cancelled), the student gets a "Your enrolment is confirmed"
+email in their language and nofissm@gmail.com gets a copy. Anything typed in **Class details**
+(days, time, place or Zoom link) beforehand goes into the email. The send time is written in
+**Enrolment email sent**, so it only goes once; clear that cell to send it again. This runs on
+an edit trigger created by `setupEnrolment()` in the script.
+
 The script is in `google-apps-script/Code.gs`; setup steps are at the top of that file.
 Its Web app URL goes in the `NOFI_SHEET_WEBHOOK` setting (Vercel environment variable, and
 optionally `.env` on your computer). A hidden spam-trap field quietly drops bot submissions.

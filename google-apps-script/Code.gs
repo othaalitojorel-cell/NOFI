@@ -12,6 +12,14 @@
  * The website (api/register.py) checks every registration first, then sends it here.
  * This script adds a row to the "Registrations" tab, emails NOFI, and emails the student
  * a confirmation in the language they used on the site.
+ *
+ * Enrolment confirmation (run setupEnrolment() once from the editor, and allow the permissions):
+ *  - The Status column gets a dropdown: New, Contacted, Placed, Enrolled, Cancelled.
+ *  - When someone at NOFI sets a student's Status to "Enrolled", the student gets an
+ *    enrolment confirmation (English or French) and NOFI gets a copy, once per student.
+ *  - Optional: type the class days, time, place or link in "Class details" before choosing
+ *    Enrolled, and it goes in the email. The date the email went out is written in
+ *    "Enrolment email sent"; clear that cell to send it again.
  */
 
 var NOFI_EMAIL = 'nofissm@gmail.com';
@@ -26,8 +34,11 @@ var COLUMNS = [
   ['city', 'City / Town'], ['program', 'Program'], ['package', 'A1 package'],
   ['level', 'Current level'], ['format', 'Format'], ['goals', 'Goals'],
   ['schedule', 'Preferred time'], ['referred_by', 'Referred by'], ['notes', 'Notes'],
-  ['lang', 'Language'], ['status', 'Status']
+  ['lang', 'Language'], ['status', 'Status'],
+  ['class_details', 'Class details'], ['enrol_sent', 'Enrolment email sent']
 ];
+
+var STATUSES = ['New', 'Contacted', 'Placed', 'Enrolled', 'Cancelled'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -78,7 +89,7 @@ function cell_(v) {
 }
 
 function notifyNofi_(rec) {
-  var lines = COLUMNS.filter(function (c) { return c[0] !== 'status'; }).map(function (c) {
+  var lines = COLUMNS.filter(function (c) { return ['status', 'class_details', 'enrol_sent'].indexOf(c[0]) === -1; }).map(function (c) {
     var v = c[0] === 'received' ? Utilities.formatDate(rec.received, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : rec[c[0]];
     return c[1] + ': ' + (v || '—');
   });
@@ -117,6 +128,98 @@ function confirmStudent_(rec) {
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
       'À bientôt,\nThe NOFI team';
   MailApp.sendEmail({ to: rec.email, replyTo: NOFI_EMAIL, name: 'NOFI', subject: subject, body: body });
+}
+
+/* ---------------- Enrolment confirmation ---------------- */
+
+/** Run once from the Apps Script editor (Run ▸ setupEnrolment). Safe to run again. */
+function setupEnrolment() {
+  var sheet = getSheet_();
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  COLUMNS.forEach(function (c) {
+    if (headers.indexOf(c[1]) === -1) {
+      headers.push(c[1]);
+      sheet.getRange(1, headers.length).setValue(c[1])
+        .setFontWeight('bold').setBackground('#001256').setFontColor('#ffffff');
+    }
+  });
+  var statusCol = headers.indexOf('Status') + 1;
+  var rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(true).build();
+  sheet.getRange(2, statusCol, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
+  sheet.getRange(2, headers.indexOf('Enrolment email sent') + 1, sheet.getMaxRows() - 1, 1)
+    .setNumberFormat('yyyy-mm-dd hh:mm');
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'onSheetEdit') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('onSheetEdit').forSpreadsheet(sheet.getParent().getId()).onEdit().create();
+  console.log('Enrolment confirmation is on.');
+}
+
+/** Runs whenever someone edits the Sheet; acts only when a Status cell becomes "Enrolled". */
+function onSheetEdit(e) {
+  var range = e && e.range;
+  if (!range || range.getSheet().getName() !== SHEET_NAME) return;
+  var sheet = range.getSheet();
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var statusCol = headers.indexOf('Status') + 1;
+  var sentCol = headers.indexOf('Enrolment email sent') + 1;
+  if (!statusCol || !sentCol) return;
+  if (statusCol < range.getColumn() || statusCol > range.getLastColumn()) return;
+
+  for (var row = Math.max(2, range.getRow()); row <= range.getLastRow(); row++) {
+    var values = sheet.getRange(row, 1, 1, headers.length).getValues()[0];
+    var rec = {};
+    headers.forEach(function (h, i) { rec[h] = values[i]; });
+    if (String(rec['Status']).trim().toLowerCase() !== 'enrolled' || rec['Enrolment email sent'] || !rec['Email']) continue;
+    try {
+      enrolStudent_(rec);
+      enrolNotifyNofi_(rec);
+      sheet.getRange(row, sentCol).setValue(new Date());
+    } catch (err) {
+      console.error('Enrolment email failed for row ' + row + ': ' + err);
+      sheet.getRange(row, sentCol).setValue('Failed — clear this cell and set Enrolled again');
+    }
+  }
+}
+
+function enrolStudent_(r) {
+  var fr = r['Language'] === 'fr';
+  var first = String(r['Name']).split(/\s+/)[0];
+  var program = r['Program'] + (r['A1 package'] ? ' — ' + r['A1 package'] : '');
+  var format = fr ? (r['Format'] === 'Online' ? 'En ligne' : 'En personne') : r['Format'];
+  var details = String(r['Class details'] || '').trim();
+  var subject = fr ? 'NOFI — Votre inscription est confirmée' : 'NOFI — Your enrolment is confirmed';
+  var body = fr
+    ? 'Bonjour ' + first + ',\n\n' +
+      'Bonne nouvelle : votre place est confirmée à l’Institut français du Nord de l’Ontario (NOFI) !\n\n' +
+      'Programme : ' + program + '\nFormat : ' + format + '\nDébut des cours : ' + START_DATE.fr + '\n' +
+      (details ? 'Détails du cours : ' + details + '\n' : '') + '\n' +
+      (details ? '' : 'Votre enseignant ou enseignante vous enverra l’horaire et le lieu (ou le lien) avant le premier cours.\n\n') +
+      'Des questions ? Répondez simplement à ce courriel ou appelez-nous au ' + NOFI_PHONE + '.\n\n' +
+      'Au plaisir de vous voir en classe,\nL’équipe NOFI'
+    : 'Hi ' + first + ',\n\n' +
+      'Good news: your place at the Northern Ontario French Institute (NOFI) is confirmed!\n\n' +
+      'Program: ' + program + '\nFormat: ' + format + '\nClasses begin: ' + START_DATE.en + '\n' +
+      (details ? 'Class details: ' + details + '\n' : '') + '\n' +
+      (details ? '' : 'Your instructor will send you the schedule and location (or link) before the first class.\n\n') +
+      'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
+      'See you in class,\nThe NOFI team';
+  MailApp.sendEmail({ to: r['Email'], replyTo: NOFI_EMAIL, name: 'NOFI', subject: subject, body: body });
+}
+
+function enrolNotifyNofi_(r) {
+  MailApp.sendEmail({
+    to: NOFI_EMAIL,
+    replyTo: r['Email'],
+    name: 'NOFI website',
+    subject: 'Enrolment confirmed: ' + r['Name'] + ' — ' + r['Program'],
+    body: r['Name'] + ' is now marked Enrolled and has been sent an enrolment confirmation (' +
+      (r['Language'] === 'fr' ? 'French' : 'English') + ').\n\n' +
+      'Email: ' + r['Email'] + '\nPhone: ' + (r['Phone'] || '—') + '\nProgram: ' + r['Program'] +
+      (r['A1 package'] ? ' — ' + r['A1 package'] : '') + '\nFormat: ' + (r['Format'] || '—') +
+      '\nClass details: ' + (r['Class details'] || '—') + '\n\nReply to this email to write to the student.\n'
+  });
 }
 
 function reply_(obj) {
