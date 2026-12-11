@@ -40,6 +40,26 @@ var COLUMNS = [
 
 var STATUSES = ['New', 'Contacted', 'Placed', 'Enrolled', 'Cancelled'];
 
+// Same as email-signature/nofi-signature.html — added to every email a student receives.
+var SIGNATURE_HTML = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1b1b21;"><tr><td valign="middle" style="padding:0 18px 0 0;border-right:2px solid #BB0027;"><a href="https://www.nofissm.ca" style="text-decoration:none;"><img src="https://www.nofissm.ca/assets/nofi-logo.png" width="140" height="57" alt="NOFI — Northern Ontario French Institute" style="display:block;border:0;width:140px;height:57px;"></a></td><td valign="middle" style="padding:0 0 0 18px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:22px;font-weight:bold;color:#001256;margin:0;">L\'équipe NOFI · The NOFI Team</div><div style="font-size:12px;line-height:18px;color:#46464f;margin:0 0 8px;">Institut français du Nord de l\'Ontario · Northern Ontario French Institute</div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">T</span>&nbsp;<a href="tel:+12269776193" style="color:#1b1b21;text-decoration:none;">(226) 977-6193</a> &nbsp;&nbsp;<span style="color:#BB0027;font-weight:bold;">E</span>&nbsp;<a href="mailto:nofissm@gmail.com" style="color:#1b1b21;text-decoration:none;">nofissm@gmail.com</a></div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">W</span>&nbsp;<a href="https://www.nofissm.ca" style="color:#001256;text-decoration:underline;">nofissm.ca</a></div><div style="font-size:12px;line-height:18px;color:#001256;margin:8px 0 0;"><strong>Session d\'hiver · Winter Cohort — 4 janvier / January 4, 2027.</strong> <a href="https://www.nofissm.ca/nofi-register/RegistrationIntake.html" style="color:#BB0027;font-weight:bold;text-decoration:underline;">Inscription · Register</a></div><div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:12px;line-height:18px;color:#46464f;margin:4px 0 0;">La langue, la culture, l\'avenir.</div></td></tr></table>';
+var SIGNATURE_TEXT = '\n--\nL’équipe NOFI · The NOFI Team\nInstitut français du Nord de l’Ontario · Northern Ontario French Institute\n' +
+  'T (226) 977-6193  E nofissm@gmail.com  W nofissm.ca\n' +
+  'Session d’hiver · Winter Cohort — 4 janvier / January 4, 2027\nInscription · Register: https://www.nofissm.ca/nofi-register/RegistrationIntake.html';
+
+/** Send an email to a student: the message as plain text and as HTML, followed by the NOFI signature. */
+function sendToStudent_(to, subject, text) {
+  var safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+  MailApp.sendEmail({
+    to: to,
+    replyTo: NOFI_EMAIL,
+    name: 'NOFI',
+    subject: subject,
+    body: text + '\n' + SIGNATURE_TEXT,
+    htmlBody: '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#1b1b21;">' +
+      safe + '</div><br><div style="color:#888;">--</div>' + SIGNATURE_HTML
+  });
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
@@ -127,7 +147,7 @@ function confirmStudent_(rec) {
       '3. Classes begin ' + START_DATE.en + '.\n\n' +
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
       'À bientôt,\nThe NOFI team';
-  MailApp.sendEmail({ to: rec.email, replyTo: NOFI_EMAIL, name: 'NOFI', subject: subject, body: body });
+  sendToStudent_(rec.email, subject, body);
 }
 
 /* ---------------- Enrolment confirmation ---------------- */
@@ -205,7 +225,7 @@ function enrolStudent_(r) {
       (details ? '' : 'Your instructor will send you the schedule and location (or link) before the first class.\n\n') +
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
       'See you in class,\nThe NOFI team';
-  MailApp.sendEmail({ to: r['Email'], replyTo: NOFI_EMAIL, name: 'NOFI', subject: subject, body: body });
+  sendToStudent_(r['Email'], subject, body);
 }
 
 function enrolNotifyNofi_(r) {
