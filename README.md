@@ -25,6 +25,14 @@ email in their language and nofissm@gmail.com gets a copy. Anything typed in **C
 **Enrolment email sent**, so it only goes once; clear that cell to send it again. This runs on
 an edit trigger created by `setupEnrolment()` in the script.
 
+**Start dates.** Students pick a start date on the form: January 4, January 18, February 1,
+February 15, March 1 or March 15, 2027. It is saved in the **Start date** column and used in
+both student emails. To move a student to another group, change their Start date before
+setting Enrolled. A link can preselect a date, e.g.
+`RegistrationIntake.html?start=February%2015%2C%202027`. The list lives in three places:
+the form (`site/nofi-register/RegistrationIntake.html`), `START_DATES` in
+`api/_registration.py`, and `START_DATES` in `google-apps-script/Code.gs`.
+
 The script is in `google-apps-script/Code.gs`; setup steps are at the top of that file.
 Its Web app URL goes in the `NOFI_SHEET_WEBHOOK` setting (Vercel environment variable, and
 optionally `.env` on your computer). A hidden spam-trap field quietly drops bot submissions.
