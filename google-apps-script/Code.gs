@@ -33,7 +33,9 @@ var START_DATES = {
 var FIRST_START = 'January 4, 2027';
 /** The student's start date in their language (the Sheet keeps the English value). */
 function startDate_(value, fr) {
-  var v = String(value || '').trim() || FIRST_START;
+  // Sheets turns "February 15, 2027" into a date, so read it back as text.
+  var v = value instanceof Date ? Utilities.formatDate(value, Session.getScriptTimeZone(), 'MMMM d, yyyy')
+    : String(value || '').trim() || FIRST_START;
   return fr ? (START_DATES[v] || v) : v;
 }
 var SHEET_NAME = 'Registrations';
@@ -259,6 +261,7 @@ function enrolNotifyNofi_(r) {
       (r['Language'] === 'fr' ? 'French' : 'English') + ').\n\n' +
       'Email: ' + r['Email'] + '\nPhone: ' + (r['Phone'] || '—') + '\nProgram: ' + r['Program'] +
       (r['A1 package'] ? ' — ' + r['A1 package'] : '') + '\nFormat: ' + (r['Format'] || '—') +
+      '\nStart date: ' + startDate_(r['Start date'], false) +
       '\nClass details: ' + (r['Class details'] || '—') + '\n\nReply to this email to write to the student.\n'
   });
 }
