@@ -285,7 +285,51 @@
     // ---- Page titles ----
     'NOFI — Program Pricing': 'NOFI — Tarifs des programmes',
     'NOFI — A1–C2 & DELF/TCF/TEF Catalog': 'NOFI — Catalogue A1–C2 et DELF/TCF/TEF',
-    'NOFI — Register for the Winter Cohort': 'NOFI — Inscription à la session d’hiver'
+    'NOFI — Register for the Winter Cohort': 'NOFI — Inscription à la session d’hiver',
+    'NOFI — Privacy Policy': 'NOFI — Politique de confidentialité',
+
+    // ---- Privacy ----
+    'Privacy Policy': 'Politique de confidentialité',
+    'How we use your information:': 'Comment nous utilisons vos renseignements :',
+    'PRIVACY POLICY': 'POLITIQUE DE CONFIDENTIALITÉ',
+    'Your information, handled with care.': 'Vos renseignements, traités avec soin.',
+    'This page explains what personal information the Northern Ontario French Institute (NOFI) collects, why, where it is kept, and the choices you have.':
+      'Cette page explique quels renseignements personnels l’Institut français du Nord de l’Ontario (NOFI) recueille, pourquoi, où ils sont conservés et quels sont vos choix.',
+    'Last updated: December 11, 2026': 'Dernière mise à jour : 11 décembre 2026',
+    'What we collect': 'Ce que nous recueillons',
+    'When you fill in the registration form, we collect the details you type in:': 'Lorsque vous remplissez le formulaire d’inscription, nous recueillons les renseignements que vous saisissez :',
+    'Your name, email address and phone number.': 'Votre nom, votre adresse courriel et votre numéro de téléphone.',
+    'Your city or town.': 'Votre ville.',
+    'The program, package, level, class format and schedule you choose.': 'Le programme, le forfait, le niveau, le format de cours et l’horaire que vous choisissez.',
+    'Your learning goals, who referred you, and any notes you add.': 'Vos objectifs d’apprentissage, la personne qui vous a recommandé et les notes que vous ajoutez.',
+    'The language you used on the site (English or French), and the date and time you registered.': 'La langue utilisée sur le site (anglais ou français), ainsi que la date et l’heure de votre inscription.',
+    'Please do not put sensitive details such as health information in the notes unless you want us to know them, for example to arrange accessibility support.':
+      'Veuillez ne pas inscrire de renseignements sensibles, comme des renseignements sur la santé, dans les notes, sauf si vous souhaitez nous en informer, par exemple pour organiser des mesures d’accessibilité.',
+    'Why we collect it': 'Pourquoi nous les recueillons',
+    'To contact you about your registration, placement and payment.': 'Pour communiquer avec vous au sujet de votre inscription, de votre classement et du paiement.',
+    'To place you in the right class and plan our groups.': 'Pour vous placer dans le bon cours et planifier nos groupes.',
+    'To send you a confirmation email and class information.': 'Pour vous envoyer un courriel de confirmation et des renseignements sur les cours.',
+    'We do not sell or rent your information, and we do not use it for advertising.': 'Nous ne vendons ni ne louons vos renseignements, et nous ne les utilisons pas à des fins publicitaires.',
+    'Where it is kept': 'Où ils sont conservés',
+    'Registrations are saved in a private Google Sheet in NOFI’s Google account, and our emails are sent with Gmail. Only NOFI staff can see them. Google may store this data on servers outside Canada.':
+      'Les inscriptions sont enregistrées dans une feuille Google privée du compte Google de NOFI, et nos courriels sont envoyés avec Gmail. Seul le personnel de NOFI peut les consulter. Google peut conserver ces données sur des serveurs situés à l’extérieur du Canada.',
+    'The website is hosted by Vercel. Like most websites, its servers keep short-lived technical logs (such as IP address and browser type) to keep the site running and secure.':
+      'Le site est hébergé par Vercel. Comme la plupart des sites Web, ses serveurs conservent brièvement des journaux techniques (comme l’adresse IP et le type de navigateur) pour assurer le bon fonctionnement et la sécurité du site.',
+    'Cookies and tracking': 'Témoins et suivi',
+    'We do not use advertising or analytics cookies. Your browser only remembers your language choice (English or French) and whether a page’s opening animation has already played.':
+      'Nous n’utilisons aucun témoin publicitaire ou analytique. Votre navigateur retient seulement votre choix de langue (anglais ou français) et si l’animation d’ouverture d’une page a déjà été jouée.',
+    'The site loads its fonts from Google Fonts and its styles from Tailwind’s servers, so those services receive your IP address when a page opens.':
+      'Le site charge ses polices depuis Google Fonts et ses styles depuis les serveurs de Tailwind; ces services reçoivent donc votre adresse IP à l’ouverture d’une page.',
+    'How long we keep it': 'Durée de conservation',
+    'We keep your registration only as long as we need it to run your classes and keep basic records, then we delete it. You can ask us to delete it sooner at any time.':
+      'Nous conservons votre inscription seulement le temps nécessaire pour offrir vos cours et tenir des dossiers de base, puis nous la supprimons. Vous pouvez nous demander de la supprimer plus tôt en tout temps.',
+    'Your choices': 'Vos choix',
+    'Under Canadian privacy law (PIPEDA), you can ask to see the information we hold about you, correct it, or have it deleted. You can also withdraw your consent to be contacted. Just email or call us and we will reply within 30 days.':
+      'En vertu de la loi canadienne sur la protection des renseignements personnels (LPRPDE), vous pouvez demander à consulter les renseignements que nous détenons à votre sujet, à les corriger ou à les faire supprimer. Vous pouvez aussi retirer votre consentement à être contacté. Écrivez-nous ou appelez-nous, et nous vous répondrons dans un délai de 30 jours.',
+    'If you are not satisfied with our answer, you can contact the Office of the Privacy Commissioner of Canada at priv.gc.ca.':
+      'Si notre réponse ne vous satisfait pas, vous pouvez communiquer avec le Commissariat à la protection de la vie privée du Canada à priv.gc.ca.',
+    'Contact us': 'Nous joindre',
+    'Questions about your privacy? Reach the NOFI team:': 'Des questions sur votre vie privée? Écrivez à l’équipe NOFI :'
   };
 
   // Text that is built by page scripts with a number in it.
