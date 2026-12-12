@@ -278,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </label>
 
                 <label id="package-field" class="hidden flex-col gap-gutter-xs">
-                  <span class="font-body text-label-lg text-light-on-surface">A1 package</span>
+                  <span class="font-body text-label-lg text-light-on-surface">Package</span>
                   <select name="package" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
                     <option value="">Not sure yet</option>
                     <option value="essentiel">Essentiel — 12 weeks, $300</option>
@@ -486,17 +486,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         programSelect.value = wanted;
       }
 
-      // A1 package picker — only shown when the A1 program is chosen
+      // Package picker — shown for the programs that use the A1 packages (A1, A2, B1–B2)
       var packageField = document.getElementById('package-field');
       var wantedPackage = new URLSearchParams(window.location.search).get('package');
       if (wantedPackage && form.elements['package'].querySelector('option[value="' + wantedPackage + '"]')) {
         form.elements['package'].value = wantedPackage;
       }
       function syncPackage() {
-        var show = programSelect.value === 'a1';
+        var show = ['a1', 'a2', 'b1b2'].indexOf(programSelect.value) !== -1;
         packageField.classList.toggle('hidden', !show);
         packageField.classList.toggle('flex', show);
-        if (!show) form.elements['package'].value = '';
+        if (!show && programSelect.value) form.elements['package'].value = '';
       }
       programSelect.addEventListener('change', syncPackage);
       syncPackage();

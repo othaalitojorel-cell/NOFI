@@ -28,6 +28,8 @@ PROGRAMS = {
     "tcftef": "TCF / TEF Canada Prep",
     "placement": "Not sure yet — placement assessment",
 }
+# Programs priced with the A1 packages (Essentiel / Intensif / Immersion).
+PACKAGE_PROGRAMS = {"a1", "a2", "b1b2"}
 LEVELS = {"", "Beginner", "A1", "A2", "B1", "B2", "C1", "C2", "Not sure"}
 FORMATS = {"In-person", "Online"}
 GOALS = {"Work / career", "Immigration (CLB)", "School / university", "Personal interest"}
@@ -105,7 +107,7 @@ def validate(payload):
     if payload.get("consent") not in ("on", True, "true"):
         errors["consent"] = "Consent is required."
 
-    rec["package"] = PACKAGES.get(rec["package"], "") if rec["program"] == "a1" else ""
+    rec["package"] = PACKAGES.get(rec["package"], "") if rec["program"] in PACKAGE_PROGRAMS else ""
     rec["program"] = PROGRAMS.get(rec["program"], rec["program"])
     rec["submitted_at"] = datetime.now().isoformat(timespec="seconds")
     return rec, errors
@@ -143,7 +145,7 @@ def send_email(rec):
     msg["To"] = to
     msg["Reply-To"] = rec["email"]
     labels = [("Submitted", "submitted_at"), ("Name", "name"), ("Email", "email"),
-              ("Phone", "phone"), ("City / Town", "city"), ("Program", "program"), ("A1 package", "package"),
+              ("Phone", "phone"), ("City / Town", "city"), ("Program", "program"), ("Package", "package"),
               ("Current level", "level"), ("Format", "format"), ("Goals", "goals"),
               ("Start date", "start_date"), ("Preferred time", "schedule"), ("Referred by", "referred_by"),
               ("Notes", "notes")]

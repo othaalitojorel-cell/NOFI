@@ -27,7 +27,7 @@ an edit trigger created by `setupEnrolment()` in the script.
 
 **Stripe payment (A1).** Students register for free and pay after their placement call. When
 NOFI sets **Status** to **Placed**, the student gets a "Pay now" email with the Stripe Payment Link
-for their **A1 package** (email prefilled), and **Payment** shows "Link sent" (the date is in the cell note). The enrolment
+for their package — Essentiel, Intensif or Immersion, the same for A1, A2 and B1–B2 (column "A1 package"; email prefilled), and **Payment** shows "Link sent" (the date is in the cell note). The enrolment
 email repeats the link unless Payment is **Paid**. Stripe emails NOFI about each payment; then
 choose **Paid** in the Payment column. The three links go in `PAYMENT_LINKS` in
 `google-apps-script/Code.gs` (no Stripe keys are stored anywhere). Packages without a link send
