@@ -61,12 +61,13 @@ var COLUMNS = [
 
 var STATUSES = ['New', 'Contacted', 'Placed', 'Enrolled', 'Cancelled'];
 
-// Stripe Payment Links (Stripe Dashboard → Payment Links), one per A1 package. Leave '' until ready:
-// a package with no link sends no payment email.
+// Stripe Payment Links (Stripe Dashboard → Payment Links), one per A1 package. A package with
+// no link ('') sends no payment email. These are TEST-mode links (buy.stripe.com/test_…):
+// replace them with the live links before taking real payments.
 var PAYMENT_LINKS = {
-  'Essentiel ($300)': '',
-  'Intensif ($400)': '',
-  'Immersion ($600)': ''
+  'Essentiel ($300)': 'https://buy.stripe.com/test_3cI7sLfmf7Bf2oa3df4wM00',
+  'Intensif ($400)': 'https://buy.stripe.com/test_dRm6oH3Dx7Bfd2O6pr4wM01',
+  'Immersion ($600)': 'https://buy.stripe.com/test_4gM00jde77Bf6EqeVX4wM02'
 };
 var PAYMENT_STATES = ['Paid', 'Refunded', 'Not needed'];
 
