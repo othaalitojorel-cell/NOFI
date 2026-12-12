@@ -23,7 +23,7 @@
  *
  * Stripe payment (A1 packages): paste NOFI's three Stripe Payment Links into PAYMENT_LINKS below.
  *  - When a student's Status becomes "Placed", they get an email with a "Pay now" link for their
- *    A1 package (their email is filled in on the Stripe page). "Payment" shows when it was sent.
+ *    A1 package (their email is filled in on the Stripe page). "Payment" says "Link sent" (date in the cell note).
  *  - The enrolment email repeats the link unless "Payment" says Paid.
  *  - Stripe emails NOFI about each payment; then choose "Paid" in the Payment column.
  *  - To change a student's package, edit "A1 package" before choosing Placed.
@@ -69,7 +69,7 @@ var PAYMENT_LINKS = {
   'Intensif ($400)': 'https://buy.stripe.com/test_dRm6oH3Dx7Bfd2O6pr4wM01',
   'Immersion ($600)': 'https://buy.stripe.com/test_4gM00jde77Bf6EqeVX4wM02'
 };
-var PAYMENT_STATES = ['Paid', 'Refunded', 'Not needed'];
+var PAYMENT_STATES = ['Link sent', 'Paid', 'Refunded', 'Not needed'];
 
 /** The student's personal payment link, or '' if their package has none. */
 function paymentLink_(r) {
@@ -92,6 +92,10 @@ var SIGNATURE_TEXT = '\n--\nL’équipe NOFI · The NOFI Team\nInstitut françai
 function sendToStudent_(to, subject, text) {
   var safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')
     .replace(/https:\/\/[^\s<]+/g, function (url) {
+      if (url.indexOf('https://buy.stripe.com/') === 0) {   // payment link → a button
+        return '<a href="' + url + '" style="display:inline-block;margin:6px 0;padding:12px 28px;border-radius:999px;' +
+          'background:#b3202a;color:#ffffff;font-weight:bold;text-decoration:none;">Payer · Pay now</a>';
+      }
       return '<a href="' + url + '" style="color:#001256;font-weight:bold;">' + url + '</a>';
     });
   MailApp.sendEmail({
@@ -254,7 +258,7 @@ function onSheetEdit(e) {
     if (status === 'placed' && payCol && !rec['Payment'] && paymentLink_(rec)) {
       try {
         paymentStudent_(rec);
-        sheet.getRange(row, payCol).setValue('Link sent ' + today_());
+        markLinkSent_(sheet.getRange(row, payCol));
       } catch (err) {
         console.error('Payment email failed for row ' + row + ': ' + err);
         sheet.getRange(row, payCol).setValue('');
@@ -266,12 +270,16 @@ function onSheetEdit(e) {
       enrolStudent_(rec);
       enrolNotifyNofi_(rec);
       sheet.getRange(row, sentCol).setValue(new Date());
-      if (payCol && !rec['Payment'] && paymentLink_(rec)) sheet.getRange(row, payCol).setValue('Link sent ' + today_());
+      if (payCol && !rec['Payment'] && paymentLink_(rec)) markLinkSent_(sheet.getRange(row, payCol));
     } catch (err) {
       console.error('Enrolment email failed for row ' + row + ': ' + err);
       sheet.getRange(row, sentCol).setValue('Failed — clear this cell and set Enrolled again');
     }
   }
+}
+
+function markLinkSent_(cell) {
+  cell.setValue('Link sent').setNote('Payment link emailed ' + today_());
 }
 
 function today_() {
