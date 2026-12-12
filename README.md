@@ -25,6 +25,14 @@ email in their language and nofissm@gmail.com gets a copy. Anything typed in **C
 **Enrolment email sent**, so it only goes once; clear that cell to send it again. This runs on
 an edit trigger created by `setupEnrolment()` in the script.
 
+**Stripe payment (A1).** Students register for free and pay after their placement call. When
+NOFI sets **Status** to **Placed**, the student gets a "Pay now" email with the Stripe Payment Link
+for their **A1 package** (email prefilled), and **Payment** shows "Link sent <date>". The enrolment
+email repeats the link unless Payment is **Paid**. Stripe emails NOFI about each payment; then
+choose **Paid** in the Payment column. The three links go in `PAYMENT_LINKS` in
+`google-apps-script/Code.gs` (no Stripe keys are stored anywhere). Packages without a link send
+no payment email.
+
 **Start dates.** Students pick a start date on the form: January 4, January 18, February 1,
 February 15, March 1 or March 15, 2027. It is saved in the **Start date** column and used in
 both student emails. To move a student to another group, change their Start date before

@@ -20,6 +20,13 @@
  *  - Optional: type the class days, time, place or link in "Class details" before choosing
  *    Enrolled, and it goes in the email. The date the email went out is written in
  *    "Enrolment email sent"; clear that cell to send it again.
+ *
+ * Stripe payment (A1 packages): paste NOFI's three Stripe Payment Links into PAYMENT_LINKS below.
+ *  - When a student's Status becomes "Placed", they get an email with a "Pay now" link for their
+ *    A1 package (their email is filled in on the Stripe page). "Payment" shows when it was sent.
+ *  - The enrolment email repeats the link unless "Payment" says Paid.
+ *  - Stripe emails NOFI about each payment; then choose "Paid" in the Payment column.
+ *  - To change a student's package, edit "A1 package" before choosing Placed.
  */
 
 var NOFI_EMAIL = 'nofissm@gmail.com';
@@ -49,10 +56,30 @@ var COLUMNS = [
   ['schedule', 'Preferred time'], ['referred_by', 'Referred by'], ['notes', 'Notes'],
   ['lang', 'Language'], ['status', 'Status'],
   ['class_details', 'Class details'], ['enrol_sent', 'Enrolment email sent'],
-  ['start_date', 'Start date']
+  ['start_date', 'Start date'], ['payment', 'Payment']
 ];
 
 var STATUSES = ['New', 'Contacted', 'Placed', 'Enrolled', 'Cancelled'];
+
+// Stripe Payment Links (Stripe Dashboard → Payment Links), one per A1 package. Leave '' until ready:
+// a package with no link sends no payment email.
+var PAYMENT_LINKS = {
+  'Essentiel ($300)': '',
+  'Intensif ($400)': '',
+  'Immersion ($600)': ''
+};
+var PAYMENT_STATES = ['Paid', 'Refunded', 'Not needed'];
+
+/** The student's personal payment link, or '' if their package has none. */
+function paymentLink_(r) {
+  var link = PAYMENT_LINKS[String(r['A1 package'] || '').trim()];
+  if (!link) return '';
+  return link + (link.indexOf('?') === -1 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(r['Email']);
+}
+
+function isPaid_(r) {
+  return /^(paid|not needed)/i.test(String(r['Payment'] || '').trim());
+}
 
 // Same as email-signature/nofi-signature.html — added to every email a student receives.
 var SIGNATURE_HTML = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1b1b21;"><tr><td valign="middle" style="padding:0 18px 0 0;border-right:2px solid #BB0027;"><a href="https://www.nofissm.ca" style="text-decoration:none;"><img src="https://www.nofissm.ca/assets/nofi-logo.png" width="140" height="57" alt="NOFI — Northern Ontario French Institute" style="display:block;border:0;width:140px;height:57px;"></a></td><td valign="middle" style="padding:0 0 0 18px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:22px;font-weight:bold;color:#001256;margin:0;">L\'équipe NOFI · The NOFI Team</div><div style="font-size:12px;line-height:18px;color:#46464f;margin:0 0 8px;">Institut français du Nord de l\'Ontario · Northern Ontario French Institute</div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">T</span>&nbsp;<a href="tel:+12269776193" style="color:#1b1b21;text-decoration:none;">(226) 977-6193</a> &nbsp;&nbsp;<span style="color:#BB0027;font-weight:bold;">E</span>&nbsp;<a href="mailto:nofissm@gmail.com" style="color:#1b1b21;text-decoration:none;">nofissm@gmail.com</a></div><div style="font-size:13px;line-height:20px;margin:0;"><span style="color:#BB0027;font-weight:bold;">W</span>&nbsp;<a href="https://www.nofissm.ca" style="color:#001256;text-decoration:underline;">nofissm.ca</a></div><div style="font-size:12px;line-height:18px;color:#001256;margin:8px 0 0;"><strong>Session d\'hiver · Winter Cohort — dès le 4 janvier / from January 4, 2027.</strong> <a href="https://www.nofissm.ca/nofi-register/RegistrationIntake.html" style="color:#BB0027;font-weight:bold;text-decoration:underline;">Inscription · Register</a></div><div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:12px;line-height:18px;color:#46464f;margin:4px 0 0;">La langue, la culture, l\'avenir.</div></td></tr></table>';
@@ -62,7 +89,10 @@ var SIGNATURE_TEXT = '\n--\nL’équipe NOFI · The NOFI Team\nInstitut françai
 
 /** Send an email to a student: the message as plain text and as HTML, followed by the NOFI signature. */
 function sendToStudent_(to, subject, text) {
-  var safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+  var safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')
+    .replace(/https:\/\/[^\s<]+/g, function (url) {
+      return '<a href="' + url + '" style="color:#001256;font-weight:bold;">' + url + '</a>';
+    });
   MailApp.sendEmail({
     to: to,
     replyTo: NOFI_EMAIL,
@@ -139,7 +169,7 @@ function cell_(v) {
 }
 
 function notifyNofi_(rec) {
-  var lines = COLUMNS.filter(function (c) { return ['status', 'class_details', 'enrol_sent'].indexOf(c[0]) === -1; }).map(function (c) {
+  var lines = COLUMNS.filter(function (c) { return ['status', 'class_details', 'enrol_sent', 'payment'].indexOf(c[0]) === -1; }).map(function (c) {
     var v = c[0] === 'received' ? Utilities.formatDate(rec.received, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : rec[c[0]];
     return c[1] + ': ' + (v || '—');
   });
@@ -191,6 +221,8 @@ function setupEnrolment() {
   sheet.getRange(2, statusCol, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
   sheet.getRange(2, headers.indexOf('Enrolment email sent') + 1, sheet.getMaxRows() - 1, 1)
     .setNumberFormat('yyyy-mm-dd hh:mm');
+  var payRule = SpreadsheetApp.newDataValidation().requireValueInList(PAYMENT_STATES, true).setAllowInvalid(true).build();
+  sheet.getRange(2, headers.indexOf('Payment') + 1, sheet.getMaxRows() - 1, 1).setDataValidation(payRule);
 
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'onSheetEdit') ScriptApp.deleteTrigger(t);
@@ -207,6 +239,7 @@ function onSheetEdit(e) {
   var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
   var statusCol = headers.indexOf('Status') + 1;
   var sentCol = headers.indexOf('Enrolment email sent') + 1;
+  var payCol = headers.indexOf('Payment') + 1;
   if (!statusCol || !sentCol) return;
   if (statusCol < range.getColumn() || statusCol > range.getLastColumn()) return;
 
@@ -214,16 +247,60 @@ function onSheetEdit(e) {
     var values = sheet.getRange(row, 1, 1, headers.length).getValues()[0];
     var rec = {};
     headers.forEach(function (h, i) { rec[h] = values[i]; });
-    if (String(rec['Status']).trim().toLowerCase() !== 'enrolled' || rec['Enrolment email sent'] || !rec['Email']) continue;
+    var status = String(rec['Status']).trim().toLowerCase();
+    if (!rec['Email']) continue;
+
+    if (status === 'placed' && payCol && !rec['Payment'] && paymentLink_(rec)) {
+      try {
+        paymentStudent_(rec);
+        sheet.getRange(row, payCol).setValue('Link sent ' + today_());
+      } catch (err) {
+        console.error('Payment email failed for row ' + row + ': ' + err);
+        sheet.getRange(row, payCol).setValue('');
+      }
+    }
+
+    if (status !== 'enrolled' || rec['Enrolment email sent']) continue;
     try {
       enrolStudent_(rec);
       enrolNotifyNofi_(rec);
       sheet.getRange(row, sentCol).setValue(new Date());
+      if (payCol && !rec['Payment'] && paymentLink_(rec)) sheet.getRange(row, payCol).setValue('Link sent ' + today_());
     } catch (err) {
       console.error('Enrolment email failed for row ' + row + ': ' + err);
       sheet.getRange(row, sentCol).setValue('Failed — clear this cell and set Enrolled again');
     }
   }
+}
+
+function today_() {
+  return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+}
+
+/** Sent when Status becomes "Placed": the student's package, start date and a Stripe "Pay now" link. */
+function paymentStudent_(r) {
+  var fr = r['Language'] === 'fr';
+  var first = String(r['Name']).split(/\s+/)[0];
+  var program = r['Program'] + (r['A1 package'] ? ' — ' + r['A1 package'] : '');
+  var subject = fr ? 'NOFI — Votre placement et votre paiement' : 'NOFI — Your placement and payment';
+  var body = fr
+    ? 'Bonjour ' + first + ',\n\n' +
+      'Merci pour votre appel de placement ! Voici votre groupe :\n\n' +
+      'Programme : ' + program + '\nDébut des cours : ' + startDate_(r['Start date'], true) + '\n\n' +
+      'Pour réserver votre place, payez en ligne par carte (paiement sécurisé par Stripe) :\n' +
+      paymentLink_(r) + '\n\n' +
+      'Vous recevrez un reçu par courriel. Les prix sont en dollars canadiens, sans taxes.\n\n' +
+      'Des questions ? Répondez simplement à ce courriel ou appelez-nous au ' + NOFI_PHONE + '.\n\n' +
+      'À bientôt,\nL’équipe NOFI'
+    : 'Hi ' + first + ',\n\n' +
+      'Thank you for your placement call! Here is your group:\n\n' +
+      'Program: ' + program + '\nClasses begin: ' + startDate_(r['Start date'], false) + '\n\n' +
+      'To hold your place, pay online by card (secure payment by Stripe):\n' +
+      paymentLink_(r) + '\n\n' +
+      'You will get a receipt by email. Prices are in Canadian dollars, with no taxes added.\n\n' +
+      'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
+      'À bientôt,\nThe NOFI team';
+  sendToStudent_(r['Email'], subject, body);
 }
 
 function enrolStudent_(r) {
@@ -232,6 +309,7 @@ function enrolStudent_(r) {
   var program = r['Program'] + (r['A1 package'] ? ' — ' + r['A1 package'] : '');
   var format = fr ? (r['Format'] === 'Online' ? 'En ligne' : 'En personne') : r['Format'];
   var details = String(r['Class details'] || '').trim();
+  var pay = isPaid_(r) ? '' : paymentLink_(r);
   var subject = fr ? 'NOFI — Votre inscription est confirmée' : 'NOFI — Your enrolment is confirmed';
   var body = fr
     ? 'Bonjour ' + first + ',\n\n' +
@@ -239,6 +317,7 @@ function enrolStudent_(r) {
       'Programme : ' + program + '\nFormat : ' + format + '\nDébut des cours : ' + startDate_(r['Start date'], true) + '\n' +
       (details ? 'Détails du cours : ' + details + '\n' : '') + '\n' +
       (details ? '' : 'Votre enseignant ou enseignante vous enverra l’horaire et le lieu (ou le lien) avant le premier cours.\n\n') +
+      (pay ? 'Si ce n’est pas déjà fait, payez en ligne par carte (paiement sécurisé par Stripe) :\n' + pay + '\n\n' : '') +
       'Des questions ? Répondez simplement à ce courriel ou appelez-nous au ' + NOFI_PHONE + '.\n\n' +
       'Au plaisir de vous voir en classe,\nL’équipe NOFI'
     : 'Hi ' + first + ',\n\n' +
@@ -246,6 +325,7 @@ function enrolStudent_(r) {
       'Program: ' + program + '\nFormat: ' + format + '\nClasses begin: ' + startDate_(r['Start date'], false) + '\n' +
       (details ? 'Class details: ' + details + '\n' : '') + '\n' +
       (details ? '' : 'Your instructor will send you the schedule and location (or link) before the first class.\n\n') +
+      (pay ? 'If you have not paid yet, pay online by card (secure payment by Stripe):\n' + pay + '\n\n' : '') +
       'Questions? Just reply to this email or call us at ' + NOFI_PHONE + '.\n\n' +
       'See you in class,\nThe NOFI team';
   sendToStudent_(r['Email'], subject, body);
@@ -262,7 +342,7 @@ function enrolNotifyNofi_(r) {
       'Email: ' + r['Email'] + '\nPhone: ' + (r['Phone'] || '—') + '\nProgram: ' + r['Program'] +
       (r['A1 package'] ? ' — ' + r['A1 package'] : '') + '\nFormat: ' + (r['Format'] || '—') +
       '\nStart date: ' + startDate_(r['Start date'], false) +
-      '\nClass details: ' + (r['Class details'] || '—') + '\n\nReply to this email to write to the student.\n'
+      '\nClass details: ' + (r['Class details'] || '—') + '\nPayment: ' + (r['Payment'] || '—') + '\n\nReply to this email to write to the student.\n'
   });
 }
 

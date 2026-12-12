@@ -310,6 +310,13 @@
     'March 15, 2027': '15 mars 2027',
     'You receive your class schedule and start on the date you chose.': 'Vous recevez votre horaire et commencez à la date choisie.',
 
+    // ---- Payment ----
+    'How do I pay?': 'Comment payer ?',
+    'Register for free first. After your placement call, we email you a secure link to pay by card through Stripe, and you get a receipt by email.':
+      'Inscrivez-vous d’abord gratuitement. Après votre appel de placement, nous vous envoyons par courriel un lien sécurisé pour payer par carte avec Stripe, et vous recevez un reçu par courriel.',
+    'Payments are handled by Stripe. When you pay, you enter your card details on Stripe’s secure page, not on our website, and NOFI never sees your full card number. Stripe shares the payment amount, your name and email with us so we can match your payment. Stripe may store this data outside Canada.':
+      'Les paiements sont traités par Stripe. Quand vous payez, vous entrez vos informations de carte sur la page sécurisée de Stripe, et non sur notre site; NOFI ne voit jamais votre numéro de carte complet. Stripe nous transmet le montant payé, votre nom et votre courriel pour que nous puissions associer votre paiement. Stripe peut conserver ces données à l’extérieur du Canada.',
+
     // ---- Privacy ----
     'Privacy Policy': 'Politique de confidentialité',
     'How we use your information:': 'Comment nous utilisons vos renseignements :',
