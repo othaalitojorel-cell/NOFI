@@ -148,6 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-[100] focus:rounded-full focus:bg-light-primary focus:text-light-on-primary focus:px-gutter-lg focus:py-gutter-sm font-body text-label-lg">Skip to main content</a>
   <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Cohort Banner -->
@@ -198,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <main class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
       <!-- Page Header -->
       <section class="py-section px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">
         <div class="max-w-3xl mx-auto flex flex-col gap-gutter-sm">
@@ -282,16 +283,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="md:col-span-5 flex flex-col gap-gutter-sm">
-          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact, Office &amp; Socials</h3>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact</h3>
           <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container underline underline-offset-4 hover:text-light-on-primary">(226) 977-6193</a>
           <a href="mailto:nofissm@gmail.com" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">[OFFICE STREET ADDRESS, NORTHERN ONTARIO] • [MAP LINK]</p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Instagram</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Facebook</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">LinkedIn</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">TikTok</a>
-          </div>
+          <!-- Office address + map link go here once NOFI has them -->
+          <!-- Social links (Instagram, Facebook, LinkedIn, TikTok) go here once NOFI has the accounts -->
           <a href="../nofi-privacy/Privacy.html" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary w-fit">Privacy Policy</a>
         </div>
 

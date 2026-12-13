@@ -148,6 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-[100] focus:rounded-full focus:bg-light-primary focus:text-light-on-primary focus:px-gutter-lg focus:py-gutter-sm font-body text-label-lg">Skip to main content</a>
   <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Cohort Banner -->
@@ -198,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <main class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
       <!-- Page Header -->
       <section class="py-section px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto flex flex-col gap-gutter-sm max-w-3xl">
@@ -232,18 +233,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
                   <label class="flex flex-col gap-gutter-xs">
                     <span class="font-body text-label-lg text-light-on-surface">Full name <span class="text-light-secondary">*</span></span>
-                    <input name="name" type="text" required autocomplete="name" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-                    <span class="error hidden font-body text-label-sm text-light-error">Please enter your name.</span>
+                    <input name="name" type="text" required aria-describedby="name-error" autocomplete="name" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <span id="name-error" class="error hidden font-body text-label-sm text-light-error">Please enter your name.</span>
                   </label>
                   <label class="flex flex-col gap-gutter-xs">
                     <span class="font-body text-label-lg text-light-on-surface">Email <span class="text-light-secondary">*</span></span>
-                    <input name="email" type="email" required autocomplete="email" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-                    <span class="error hidden font-body text-label-sm text-light-error">Please enter a valid email.</span>
+                    <input name="email" type="email" required aria-describedby="email-error" autocomplete="email" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <span id="email-error" class="error hidden font-body text-label-sm text-light-error">Please enter a valid email.</span>
                   </label>
                   <label class="flex flex-col gap-gutter-xs">
                     <span class="font-body text-label-lg text-light-on-surface">Phone <span class="text-light-secondary">*</span></span>
-                    <input name="phone" type="tel" required autocomplete="tel" placeholder="(705) 555-0123" class="field rounded-md border-light-outline-variant bg-light-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
-                    <span class="error hidden font-body text-label-sm text-light-error">Please enter a phone number.</span>
+                    <input name="phone" type="tel" required aria-describedby="phone-error" autocomplete="tel" placeholder="(705) 555-0123" class="field rounded-md border-light-outline-variant bg-light-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+                    <span id="phone-error" class="error hidden font-body text-label-sm text-light-error">Please enter a phone number.</span>
                   </label>
                   <label class="flex flex-col gap-gutter-xs">
                     <span class="font-body text-label-lg text-light-on-surface">City / Town</span>
@@ -260,7 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </legend>
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-lg text-light-on-surface">Which program are you interested in? <span class="text-light-secondary">*</span></span>
-                  <select name="program" required class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <select name="program" required aria-describedby="program-error" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
                     <option value="">Choose a program…</option>
                     <optgroup label="Standard A1–C2">
                       <option value="a1">French A1 — Discovery</option>
@@ -274,7 +275,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </optgroup>
                     <option value="placement">Not sure yet — book a placement assessment</option>
                   </select>
-                  <span class="error hidden font-body text-label-sm text-light-error">Please choose a program.</span>
+                  <span id="program-error" class="error hidden font-body text-label-sm text-light-error">Please choose a program.</span>
                 </label>
 
                 <label id="package-field" class="hidden flex-col gap-gutter-xs">
@@ -289,8 +290,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </label>
 
                 <div class="flex flex-col gap-gutter-sm">
-                  <span class="font-body text-label-lg text-light-on-surface">Your current French level</span>
-                  <div class="flex flex-wrap gap-gutter-sm" role="radiogroup">
+                  <span id="level-label" class="font-body text-label-lg text-light-on-surface">Your current French level</span>
+                  <div class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-labelledby="level-label">
                     <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="Beginner" class="sr-only">Beginner</label>
                     <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="A1" class="sr-only">A1</label>
                     <label class="chip cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary"><input type="radio" name="level" value="A2" class="sr-only">A2</label>
@@ -303,24 +304,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
 
                 <div class="flex flex-col gap-gutter-sm">
-                  <span class="font-body text-label-lg text-light-on-surface">How would you like to attend? <span class="text-light-secondary">*</span></span>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup">
+                  <span id="format-label" class="font-body text-label-lg text-light-on-surface">How would you like to attend? <span class="text-light-secondary">*</span></span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-labelledby="format-label">
                     <label class="cursor-pointer flex items-start gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md has-[:checked]:border-light-primary has-[:checked]:bg-light-surface-container-low has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary">
-                      <input type="radio" name="format" value="In-person" required class="mt-1 text-light-primary focus:ring-light-primary">
+                      <input type="radio" name="format" value="In-person" required aria-describedby="format-error" class="mt-1 text-light-primary focus:ring-light-primary">
                       <span class="flex flex-col">
                         <span class="font-title text-title-md text-light-primary">In person</span>
                         <span class="font-body text-label-sm text-light-on-surface-variant">Classroom in Northern Ontario</span>
                       </span>
                     </label>
                     <label class="cursor-pointer flex items-start gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md has-[:checked]:border-light-primary has-[:checked]:bg-light-surface-container-low has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-light-primary">
-                      <input type="radio" name="format" value="Online" class="mt-1 text-light-primary focus:ring-light-primary">
+                      <input type="radio" name="format" value="Online" aria-describedby="format-error" class="mt-1 text-light-primary focus:ring-light-primary">
                       <span class="flex flex-col">
                         <span class="font-title text-title-md text-light-primary">Live online</span>
                         <span class="font-body text-label-sm text-light-on-surface-variant">Join from anywhere in Canada</span>
                       </span>
                     </label>
                   </div>
-                  <span id="format-error" class="hidden font-body text-label-sm text-light-error">Please choose how you’d like to attend.</span>
+                  <span id="format-error" role="alert" class="hidden font-body text-label-sm text-light-error">Please choose how you’d like to attend.</span>
                 </div>
               </fieldset>
 
@@ -328,17 +329,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <fieldset class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-xl">
                 <legend class="flex items-center gap-gutter-sm mb-gutter-md">
                   <span class="flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">03</span>
-                  <span class="font-title text-title-lg text-light-primary">Goals &amp; schedule</span>
+                  <span class="font-title text-title-lg text-light-primary">Schedule</span>
                 </legend>
-                <div class="flex flex-col gap-gutter-sm">
-                  <span class="font-body text-label-lg text-light-on-surface">Why are you learning French? <span class="font-body text-label-sm text-light-on-surface-variant">(choose any)</span></span>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Work / career" class="rounded-sm text-light-primary focus:ring-light-primary">Work / career</label>
-                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Immigration (CLB)" class="rounded-sm text-light-primary focus:ring-light-primary">Immigration (CLB score)</label>
-                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="School / university" class="rounded-sm text-light-primary focus:ring-light-primary">School / university</label>
-                    <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Personal interest" class="rounded-sm text-light-primary focus:ring-light-primary">Personal interest / travel</label>
-                  </div>
-                </div>
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-lg text-light-on-surface">Preferred start date</span>
                   <select name="start_date" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
@@ -360,23 +352,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <option value="Flexible">Flexible</option>
                   </select>
                 </label>
-                <label class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-lg text-light-on-surface">Referred by</span>
-                  <input name="referred_by" type="text" placeholder="Name of the friend who referred you (optional)" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-                </label>
-                <label class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-lg text-light-on-surface">Anything else we should know?</span>
-                  <textarea name="notes" rows="4" placeholder="Exam date, previous French classes, accessibility needs…" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
-                </label>
+                <details id="more-details" class="group rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-sm rounded-md p-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary [&::-webkit-details-marker]:hidden">
+                    <span class="flex flex-col">
+                      <span class="font-body text-label-lg text-light-primary">Tell us more <span class="text-light-on-surface-variant">(optional)</span></span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant">Your goals, who referred you, exam dates or accessibility needs</span>
+                    </span>
+                    <span class="material-symbols-outlined text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant p-gutter-md">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span class="font-body text-label-lg text-light-on-surface">Why are you learning French? <span class="font-body text-label-sm text-light-on-surface-variant">(choose any)</span></span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Work / career" class="rounded-sm text-light-primary focus:ring-light-primary">Work / career</label>
+                      <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Immigration (CLB)" class="rounded-sm text-light-primary focus:ring-light-primary">Immigration (CLB score)</label>
+                      <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="School / university" class="rounded-sm text-light-primary focus:ring-light-primary">School / university</label>
+                      <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface"><input type="checkbox" name="goal" value="Personal interest" class="rounded-sm text-light-primary focus:ring-light-primary">Personal interest / travel</label>
+                    </div>
+                  </div>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">Referred by</span>
+                    <input name="referred_by" type="text" placeholder="Name of the friend who referred you (optional)" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-lg text-light-on-surface">Anything else we should know?</span>
+                    <textarea name="notes" rows="4" placeholder="Exam date, previous French classes, accessibility needs…" class="field rounded-md border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+                  </label>
+                  </div>
+                </details>
               </fieldset>
 
               <!-- Consent + Submit -->
               <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
                 <label class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
-                  <input type="checkbox" name="consent" required class="mt-1 rounded-sm text-light-primary focus:ring-light-primary">
+                  <input type="checkbox" name="consent" required aria-describedby="consent-error" class="mt-1 rounded-sm text-light-primary focus:ring-light-primary">
                   <span>I agree that NOFI may contact me by phone or email about my registration. <span class="text-light-secondary">*</span></span>
                 </label>
-                <span id="consent-error" class="hidden font-body text-label-sm text-light-error">Please agree so we can contact you.</span>
+                <span id="consent-error" role="alert" class="hidden font-body text-label-sm text-light-error">Please agree so we can contact you.</span>
                 <p class="font-body text-label-sm text-light-on-surface-variant">How we use your information: <a href="../nofi-privacy/Privacy.html" class="text-light-primary underline underline-offset-4">Privacy Policy</a></p>
                 <div class="flex flex-wrap items-center justify-between gap-gutter-md">
                   <span class="font-mono text-mono-md text-light-on-surface-variant">* Required</span>
@@ -394,6 +406,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[40px] text-light-secondary" aria-hidden="true">check_circle</span>
               <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">Merci, <span id="success-name"></span>!</h2>
               <p class="font-body text-body-lg text-light-on-surface-variant">We’ve received your registration for <strong id="success-program" class="text-light-primary"></strong>. A NOFI instructor will contact you within two business days to confirm your placement and schedule.</p>
+              <ul class="flex flex-col gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-lg">
+                <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">event</span><span><span>Your group starts</span> <strong id="success-start" class="text-light-primary"></strong></span></li>
+                <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">mail</span><span><span>A confirmation is on its way to</span> <strong id="success-email" class="text-light-primary break-all"></strong><span>. Not there? Check your spam folder.</span></span></li>
+                <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">payments</span><span>Nothing to pay today — we send a secure payment link after your placement call.</span></li>
+              </ul>
               <div class="flex flex-wrap gap-gutter-md">
                 <a href="../nofi-home/HomeOverview.html" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-lg py-gutter-md font-body text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Back to Overview</a>
                 <a href="../nofi-catalog/ProgramsCatalog.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg hover:bg-light-primary transition-colors duration-state-change">Browse programs</a>
@@ -444,16 +461,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="md:col-span-5 flex flex-col gap-gutter-sm">
-          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact, Office &amp; Socials</h3>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact</h3>
           <a href="tel:2269776193" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container underline underline-offset-4 hover:text-light-on-primary">(226) 977-6193</a>
           <a href="mailto:nofissm@gmail.com" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">nofissm@gmail.com</a>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">[OFFICE STREET ADDRESS, NORTHERN ONTARIO] • [MAP LINK]</p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Instagram</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">Facebook</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">LinkedIn</a>
-            <a href="#" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary">TikTok</a>
-          </div>
+          <!-- Office address + map link go here once NOFI has them -->
+          <!-- Social links (Instagram, Facebook, LinkedIn, TikTok) go here once NOFI has the accounts -->
           <a href="../nofi-privacy/Privacy.html" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container underline hover:text-light-on-primary w-fit">Privacy Policy</a>
         </div>
 
@@ -526,6 +538,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (start && sel) [].forEach.call(sel.options, function (o) { if (o.value === start) sel.value = start; });
       })();
 
+      // Keep what people typed if they reload or step away (this tab only; cleared once sent).
+      var DRAFT_KEY = 'nofi-register-draft';
+      function saveDraft() {
+        var fd = new FormData(form), d = {};
+        fd.forEach(function (v, k) { if (k === 'website' || k === 'consent') return; (d[k] = d[k] || []).push(v); });
+        try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (err) { /* storage blocked: fine */ }
+      }
+      (function restoreDraft() {
+        var d;
+        try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (err) { d = null; }
+        if (!d) return;
+        var params = new URLSearchParams(location.search);
+        Object.keys(d).forEach(function (k) {
+          if ((k === 'program' && params.get('program')) || (k === 'package' && params.get('package')) || (k === 'start_date' && params.get('start'))) return;
+          var els = form.querySelectorAll('[name="' + k + '"]');
+          els.forEach(function (el) {
+            if (el.type === 'radio' || el.type === 'checkbox') el.checked = d[k].indexOf(el.value) !== -1;
+            else el.value = d[k][0];
+          });
+          if (['goal', 'referred_by', 'notes'].indexOf(k) !== -1 && d[k].some(function (v) { return v.trim(); })) document.getElementById('more-details').open = true;
+        });
+        syncPackage();
+      })();
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var firstBad = null;
@@ -584,6 +622,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
             document.getElementById('success-name').textContent = data.name.trim().split(/\s+/)[0];
             document.getElementById('success-program').textContent = programNames[programSelect.value];
+            document.getElementById('success-start').textContent = data.start_date;
+            document.getElementById('success-email').textContent = data.email.trim();
+            try { sessionStorage.removeItem(DRAFT_KEY); } catch (err) { /* fine */ }
             form.classList.add('hidden');
             success.classList.remove('hidden');
             success.classList.add('flex');
