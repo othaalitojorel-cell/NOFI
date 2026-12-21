@@ -70,7 +70,7 @@ Answers and scores stay in the student's browser — nothing is sent to NOFI.
 - French for the interface is in `site/assets/i18n.js` (the exam texts themselves are already in French).
 - The answer keys are in the page's code, so this is for practice, not for graded exams.
 
-### Book exams (DELF A1, A2 and B1 junior/scolaire)
+### Book exams (DELF A1 to B2, junior/scolaire and tout public)
 
 `site/nofi-exams/content/book.js` adds the material from the DELF A1 junior/scolaire book: its four
 mock exams, its web mock exams 1 and 2, and its practice activities. These use the book's own pages
@@ -86,9 +86,15 @@ converted to mono AAC, 48 kbps):
   exercise) for exams 1–2, one whole-paper track for exams 3 (103) and 4 (104).
 - `book/junior-b1/epreuve-1…4/` — DELF B1 junior/scolaire: tracks 44–55, three per exam.
   Both levels also have `transcriptions/`, `lexique/` and `grille-po/`.
+- `book/junior-b2/epreuve-1…4/` — DELF B2 junior/scolaire: tracks 50–55 (one per exercise) for
+  exams 1–2, one whole-paper track for exams 3 (56) and 4 (57); `transcriptions/`, `grille-po/`.
+- `book/tp-a1/epreuve-1…4/` — DELF A1 tout public: tracks 64–83, five per exam (one per exercise);
+  `transcriptions/`, `corriges/` (the book's answer key) and `examinateur/` (role-play prices and money).
+- `book/tp-a2/epreuve-1…4/` — DELF A2 tout public: tracks 47–90, eleven per exam (exercise 1: one per
+  document; exercise 2: one per pair of questions; exercises 3 and 4: one each); `transcriptions/`, `corriges/`.
 
-Only the web pack has an answer key, so the web exams are marked automatically. For the junior
-exams (A1, A2 and B1) the student checks each exercise against the transcript and enters the points.
+The web pack and the tout public books have an answer key, so those exams are marked automatically. For the junior
+exams (A1 to B2) the student checks each exercise against the transcript and enters the points.
 This is a publisher's copyrighted material: check NOFI's licence before putting it on the public site.
 
 ## Live site (Vercel)

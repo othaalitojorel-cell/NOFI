@@ -1,4 +1,4 @@
-/* NOFI Practice Exams — the DELF A1 book material: the four mock exams and the activities of
+/* NOFI Practice Exams — the DELF book material (A1 to B2): the four mock exams and the activities of
  * "DELF A1 junior/scolaire", and the two web mock exams of its web pack.
  *
  * The pages (book/…/pNN.jpg) are images of the publisher's PDFs and the recordings
@@ -400,7 +400,213 @@
     tests: WEB.map(webExam)
   });
 
-  // Book tracks in level order: A1 (book, then web pack), A2, B1.
-  var ORDER = ['book-delf-a1-junior', 'book-delf-a1-web', 'book-delf-a2-junior', 'book-delf-b1-junior'];
+  // ======================= DELF A1 and A2 tout public — four mock exams each, with answer key =======================
+  // These books print the answer key at the back ("Transcriptions et corrigés"), so listening and reading
+  // are marked automatically. One track per listening exercise (A1), or per document (A2).
+  function upper(keys) { return keys.map(function (k) { return k.length === 1 ? k.toUpperCase() : k; }); }
+  function pageList(dir, nums) { return nums.map(function (n) { return BASE + dir + '/p' + pad(n, 2) + '.jpg'; }); }
+  function trackAudio(dir, list) {
+    return list.map(function (t) { return { label: t[0], src: BASE + dir + '/piste-' + pad(t[1], 3) + '.m4a' }; });
+  }
+
+  var TP_A1 = [
+    { n: 1, first: 64, transcript: [8, 9], key: [19], roleplay: [1, 3],
+      listen: [['c', 'a', 'a', 'b'], ['a', 'c', 'b', 'b'], ['b', 'a', 'c', 'c'], ['2', '—', '—', '3', '1', '4'], ['Non', 'Oui', 'Oui', 'Oui', 'Non']],
+      read: [['c', 'b', 'b', 'a', 'a'], ['c', 'a', 'a', 'a', 'b'], ['b', 'b', 'c', 'c', 'a'], ['b', 'a', 'a', 'c', 'c']] },
+    { n: 2, first: 69, transcript: [9, 10], key: [19], roleplay: [1, 3],
+      listen: [['b', 'c', 'a', 'a'], ['a', 'b', 'c', 'a'], ['b', 'c', 'b', 'b'], ['1', '3', '2', '—', '4', '—'], ['Oui', 'Oui', 'Oui', 'Non', 'Non']],
+      read: [['b', 'a', 'a', 'a', 'a'], ['c', 'b', 'c', 'b', 'a'], ['a', 'b', 'b', 'b', 'c'], ['b', 'b', 'a', 'a', 'c']] },
+    { n: 3, first: 74, transcript: [10, 10], key: [20], roleplay: [2, 3],
+      listen: [['b', 'b', 'c', 'b'], ['b', 'c', 'a', 'b'], ['c', 'c', 'c', 'b'], ['—', '2', '—', '3', '4', '1'], ['Non', 'Oui', 'Oui', 'Non', 'Non']],
+      read: [['b', 'b', 'c', 'a', 'b'], ['a', 'a', 'a', 'b', 'a'], ['c', 'a', 'b', 'a', 'b'], ['b', 'b', 'a', 'a', 'b']] },
+    { n: 4, first: 79, transcript: [10, 11], key: [20], roleplay: [2, 3],
+      listen: [['a', 'c', 'a', 'c'], ['c', 'c', 'a', 'c'], ['c', 'a', 'b', 'b'], ['2', '3', '—', '4', '—', '1'], ['Oui', 'Non', 'Oui', 'Non', 'Non']],
+      read: [['b', 'a', 'b', 'c', 'b'], ['b', 'c', 'a', 'c', 'c'], ['c', 'c', 'b', 'b', 'c'], ['c', 'b', 'c', 'c', 'a']] }
+  ];
+  function tpA1Exam(x) {
+    var dir = 'tp-a1/epreuve-' + x.n;
+    function track(i) { return { audio: trackAudio(dir, [['Piste ' + (x.first + i), x.first + i]]), plays: 1 }; }
+    var listen = [
+      exercise('Exercice 1', 4, ABC, upper(x.listen[0]), 4, track(0)),
+      exercise('Exercice 2', 4, ABC, upper(x.listen[1]), 4, track(1)),
+      exercise('Exercice 3', 4, ABC, upper(x.listen[2]), 4, track(2)),
+      matching('Exercice 4', 4, x.listen[3], 8, track(3)),
+      exercise('Exercice 5', 5, YESNO, x.listen[4], 5, track(4))
+    ];
+    var key = pageList('tp-a1/corriges', x.key);
+    return {
+      id: 'book-tp-a1-' + x.n, title: 'Épreuve blanche ' + x.n, kind: 'mock', scoring: 'delf',
+      intro: 'Mock exam ' + x.n + ' from the DELF A1 tout public book, with the original recordings. Listening and reading are marked with the book’s answer key.',
+      sections: [
+        {
+          skill: 'listening', minutes: 25, points: 25,
+          pages: pages(dir, 1, 3),
+          instructions: 'Une piste par exercice. Chaque piste contient les consignes, les pauses et les deux écoutes du document : écoutez-la une fois, sans l’arrêter si possible.',
+          parts: listen,
+          keyPages: pages('tp-a1/transcriptions', x.transcript[0], x.transcript[1]), keyLabel: 'Transcript of the recordings'
+        },
+        {
+          skill: 'reading', minutes: 30, points: 25,
+          pages: pages(dir, 4, 8),
+          instructions: 'Lisez les documents des pages du livre et répondez aux questions sur la feuille de réponses.',
+          parts: x.read.map(function (k, i) { return exercise('Exercice ' + (i + 1), 5, ABC, upper(k), EX_READ[i]); }),
+          keyPages: key, keyLabel: 'The book’s answer key'
+        },
+        {
+          skill: 'writing', minutes: 30, points: 25, rubric: R.writingA1,
+          pages: pages(dir, 9, 9),
+          instructions: WRITING,
+          tasks: writingTasks()
+        },
+        {
+          skill: 'speaking', minutes: 20, points: 25, rubric: R.speakingA1, prep: PREP,
+          pages: pages(dir, 10, 11),
+          instructions: 'L’épreuve orale dure 5 à 7 minutes, en trois parties. Regardez les pages du livre, préparez-vous, puis enregistrez chaque partie.',
+          tasks: speakingTasks(),
+          keyPages: pageList('tp-a1/examinateur', x.roleplay), keyLabel: 'Role-play documents for your partner (the examiner’s prices and money)'
+        }
+      ]
+    };
+  }
+  E.tracks.push({
+    id: 'book-delf-a1-tp', group: 'book', name: 'DELF A1 tout public', level: 'A1',
+    blurb: 'The four mock exams of the DELF A1 tout public book, marked with its answer key.',
+    tests: TP_A1.map(tpA1Exam)
+  });
+
+  // A2 tout public: exercise 1 has one track per document, exercise 2 one track per pair of questions.
+  var PEOPLE = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+  var TP_A2 = [
+    { n: 1, first: 47, cePages: [5, 9], pe: [9, 10], po: [10, 11], transcript: [10, 11], key: [24, 25],
+      co: [['c', 'b', 'b', 'a', 'c', 'a'], ['c', 'a', 'c', 'b', 'b', 'c'], ['c', 'b', 'c', 'a', 'b', 'c'], ['E', 'A', 'B', 'F']],
+      ce: [['A', 'G', 'B', 'F', 'D', 'H'], ['a', 'c', 'c', 'c', 'b', 'a'], ['c', 'a', 'c', 'c', 'c', 'b'], ['Faux', 'c', 'b', 'b', 'a']] },
+    { n: 2, first: 58, cePages: [5, 9], pe: [9, 10], po: [10, 11], transcript: [11, 12], key: [25, 26],
+      co: [['a', 'b', 'a', 'b', 'c', 'c'], ['b', 'c', 'a', 'b', 'c', 'a'], ['a', 'b', 'a', 'b', 'c', 'b'], ['F', 'E', 'D', 'C']],
+      ce: [['B', 'A', 'G', 'C', 'D', 'F'], ['c', 'c', 'a', 'b', 'a', 'c'], ['b', 'c', 'c', 'b', 'b', 'a'], ['c', 'c', 'a', 'b', 'Faux']] },
+    { n: 3, first: 69, cePages: [5, 10], pe: [10, 11], po: [11, 12], transcript: [12, 13], key: [26, 26],
+      co: [['a', 'c', 'a', 'b', 'c', 'b'], ['a', 'b', 'a', 'c', 'c', 'a'], ['b', 'c', 'a', 'c', 'c', 'b'], ['A', 'E', 'B', 'D']],
+      ce: [['E', 'A', 'D', 'G', 'B', 'H'], ['b', 'c', 'c', 'a', 'a', 'c'], ['b', 'c', 'b', 'b', 'a', 'c'], ['a', 'Vrai', 'a', 'b', 'a']] },
+    { n: 4, first: 80, cePages: [5, 10], pe: [10, 11], po: [12, 13], transcript: [13, 14], key: [26, 27],
+      co: [['a', 'c', 'c', 'b', 'a', 'a'], ['c', 'a', 'c', 'b', 'a', 'c'], ['c', 'b', 'b', 'a', 'c', 'c'], ['D', 'F', 'B', 'E']],
+      ce: [['B', 'E', 'H', 'C', 'A', 'F'], ['c', 'c', 'a', 'b', 'c', 'a'], ['b', 'a', 'c', 'a', 'c', 'c'], ['Vrai', 'b', 'b', 'a', 'a']] }
+  ];
+  // A sheet whose questions each carry their own key and choices (true/false items sit among a/b/c ones).
+  function keyedSheet(title, labels, keys, optionsFor, pts, extra, instructions) {
+    var part = { title: title, sheet: true, instructions: instructions, questions: labels.map(function (l, i) {
+      var options = optionsFor(keys[i]);
+      return { q: l, options: options, answer: options.indexOf(keys[i]), points: pts / labels.length };
+    }) };
+    for (var k in extra) part[k] = extra[k];
+    return part;
+  }
+  function abcOrTrue(k) { return (k === 'Vrai' || k === 'Faux') ? ['Vrai', 'Faux'] : ABC; }
+  function questions(n) { var out = []; for (var i = 1; i <= n; i++) out.push('Question ' + i); return out; }
+  function tpA2Exam(x) {
+    var dir = 'tp-a2/epreuve-' + x.n, t = x.first;
+    var ex1 = trackAudio(dir, [0, 1, 2, 3, 4, 5].map(function (i) { return ['Document ' + (i + 1) + ' — piste ' + (t + i), t + i]; }));
+    var ex2 = trackAudio(dir, [0, 1, 2].map(function (i) { return ['Questions ' + (2 * i + 1) + '–' + (2 * i + 2) + ' — piste ' + (t + 6 + i), t + 6 + i]; }));
+    var listen = [
+      exercise('Exercice 1', 6, ABC, upper(x.co[0]), 6, { audio: ex1, plays: 1 }),
+      exercise('Exercice 2', 6, ABC, upper(x.co[1]), 6, { audio: ex2, plays: 1 }),
+      exercise('Exercice 3', 6, ABC, upper(x.co[2]), 6, { audio: trackAudio(dir, [['Piste ' + (t + 9), t + 9]]), plays: 1 }),
+      keyedSheet('Exercice 4', ['Dialogue 1', 'Dialogue 2', 'Dialogue 3', 'Dialogue 4'], x.co[3], function () { return IMAGES; }, 7,
+        { audio: trackAudio(dir, [['Piste ' + (t + 10), t + 10]]), plays: 1 }, 'Pour chaque dialogue, choisissez la situation (A à F). Deux situations ne servent pas.')
+    ];
+    var read = [
+      keyedSheet('Exercice 1', ['Document 1', 'Document 2', 'Document 3', 'Document 4', 'Document 5', 'Document 6'], x.ce[0], function () { return PEOPLE; }, 6, {},
+        'Pour chaque document, choisissez la personne (A à H). Deux personnes ne trouvent pas de document.'),
+      exercise('Exercice 2', 6, ABC, upper(x.ce[1]), 6),
+      exercise('Exercice 3', 6, ABC, upper(x.ce[2]), 6),
+      keyedSheet('Exercice 4', questions(5), upper(x.ce[3]), abcOrTrue, 7, {})
+    ];
+    var key = pages('tp-a2/corriges', x.key[0], x.key[1]);
+    return {
+      id: 'book-tp-a2-' + x.n, title: 'Épreuve blanche ' + x.n, kind: 'mock', scoring: 'delf',
+      intro: 'Mock exam ' + x.n + ' from the DELF A2 tout public book, with the original recordings. Listening and reading are marked with the book’s answer key.',
+      sections: [
+        {
+          skill: 'listening', minutes: 30, points: 25,
+          pages: pages(dir, 1, 4),
+          instructions: 'Exercice 1 : une piste par document. Exercice 2 : une piste pour chaque paire de questions. Exercices 3 et 4 : une piste chacun. Chaque piste contient les consignes, les pauses et les deux écoutes : écoutez-la une fois.',
+          parts: listen,
+          keyPages: pages('tp-a2/transcriptions', x.transcript[0], x.transcript[1]), keyLabel: 'Transcript of the recordings'
+        },
+        {
+          skill: 'reading', minutes: 30, points: 25,
+          pages: pages(dir, x.cePages[0], x.cePages[1]),
+          instructions: 'Lisez les documents des pages du livre et répondez aux questions sur la feuille de réponses.',
+          parts: read,
+          keyPages: key, keyLabel: 'The book’s answer key'
+        },
+        {
+          skill: 'writing', minutes: 45, points: 25, rubric: A2.writingRubric,
+          pages: pages(dir, x.pe[0], x.pe[1]),
+          instructions: WRITING,
+          tasks: A2.writingTasks
+        },
+        {
+          skill: 'speaking', minutes: 25, points: 25, rubric: A2.speakingRubric, prep: A2.prep,
+          pages: pages(dir, x.po[0], x.po[1]),
+          instructions: A2.speakingIntro,
+          tasks: A2.speakingTasks
+        }
+      ]
+    };
+  }
+  E.tracks.push({
+    id: 'book-delf-a2-tp', group: 'book', name: 'DELF A2 tout public', level: 'A2',
+    blurb: 'The four mock exams of the DELF A2 tout public book, marked with its answer key.',
+    tests: TP_A2.map(tpA2Exam)
+  });
+
+  // ======================= DELF B2 junior/scolaire — the book's four mock exams =======================
+  var B2 = {
+    id: 'b2', book: 'DELF B2 junior/scolaire', minutes: [30, 60, 60, 20],
+    listenPoints: [9, 9, 7], readPoints: [9, 9, 7],
+    listening: function () {
+      return [exercise('Exercice 1', 7, ABC), exercise('Exercice 2', 7, ABC), exercise('Exercice 3', 6, ABC)];
+    },
+    reading: function () {
+      var ex3 = exercise('Exercice 3', 6, ABC);
+      ex3.instructions = 'a, b, c : les trois personnes du forum, dans l’ordre de la page.';
+      return [exercise('Exercice 1', 7, ABC), exercise('Exercice 2', 7, ABC), ex3];
+    },
+    writingRubric: [
+      { label: 'Did what the task asks (type of text, reader, 250 words)', max: 5 },
+      { label: 'Argues clearly, with examples, and convinces the reader', max: 5 },
+      { label: 'Well organised, with precise linking words', max: 5 },
+      { label: 'Vocabulary: range, precision and accuracy', max: 5 },
+      { label: 'Grammar: range and accuracy of complex structures', max: 5 }
+    ],
+    writingTasks: [
+      { title: 'Production écrite — Argumenter', prompt: 'Écrivez le texte demandé sur la page du livre (250 mots minimum) : présentez votre position et défendez-la avec des arguments et des exemples.', minWords: 250 }
+    ],
+    speakingRubric: [
+      { label: 'Monologue: identified the issue and defended a clear opinion', max: 5 },
+      { label: 'Debate: defended my point of view and reacted to the examiner', max: 5 },
+      { label: 'Organised speech with linking words', max: 5 },
+      { label: 'Vocabulary and grammar', max: 5 },
+      { label: 'Pronunciation and fluency', max: 5 }
+    ],
+    prep: 'Choisissez un des deux sujets de la page du livre. Vous avez 30 minutes de préparation.',
+    speakingIntro: 'L’épreuve orale dure environ 20 minutes, en deux parties qui s’enchaînent. Lisez les sujets de la page du livre, préparez-vous, puis enregistrez chaque partie.',
+    speakingTasks: [
+      { title: 'Partie 1 — Monologue suivi', prompt: 'Présentez le problème soulevé par le document choisi, puis donnez votre opinion de manière claire et argumentée (5 à 7 minutes).', seconds: 420 },
+      { title: 'Partie 2 — Exercice en interaction', prompt: 'Défendez votre point de vue au cours d’un débat avec l’examinateur (10 à 13 minutes).', seconds: 780 }
+    ]
+  };
+  E.tracks.push({
+    id: 'book-delf-b2-junior', group: 'book', name: 'DELF B2 junior/scolaire', level: 'B2',
+    blurb: 'The book’s four B2 mock exams with their original recordings.',
+    tests: [
+      { n: 1, tracks: [50, 51, 52], listen: [1, 3], read: [4, 9], write: [9, 9], speak: [10, 10], transcript: [22, 23] },
+      { n: 2, tracks: [53, 54, 55], listen: [1, 3], read: [4, 9], write: [9, 9], speak: [10, 10], transcript: [24, 25] },
+      { n: 3, tracks: [56], listen: [1, 3], read: [4, 9], write: [9, 9], speak: [10, 10], transcript: [26, 27] },
+      { n: 4, tracks: [57], listen: [1, 3], read: [4, 9], write: [9, 9], speak: [10, 10], transcript: [28, 30] }
+    ].map(function (x) { return levelExam(B2, x); })
+  });
+
+  // Book tracks in level order: A1 (junior, web pack, tout public), A2, B1, B2.
+  var ORDER = ['book-delf-a1-junior', 'book-delf-a1-web', 'book-delf-a1-tp', 'book-delf-a2-junior', 'book-delf-a2-tp', 'book-delf-b1-junior', 'book-delf-b2-junior'];
   E.tracks.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
 })();

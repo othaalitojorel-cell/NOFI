@@ -245,7 +245,7 @@
   function renderHub() {
     var groups = [
       { id: 'official', eyebrow: 'OFFICIAL EXAM PRACTICE', title: 'DELF, TCF and TEF mock exams', text: 'Timed practice in the format of the real exam, with the four skills scored the way the examiners do it.' },
-      { id: 'book', eyebrow: 'FROM THE DELF A1 BOOK', title: 'Book mock exams with the original recordings', text: 'The mock exams and activities from the DELF A1 junior/scolaire book and its web pack. You see the book’s pages, hear its recordings and fill in an answer sheet against the clock.' },
+      { id: 'book', eyebrow: 'FROM THE DELF BOOKS', title: 'Book mock exams with the original recordings', text: 'The mock exams of the DELF junior/scolaire and tout public books, from A1 to B2. You see the book’s pages, hear its recordings and fill in an answer sheet against the clock.' },
       { id: 'nofi', eyebrow: 'NOFI COURSE WORK', title: 'NOFI A1 and A2 assignments and exams', text: 'The assignments and end-of-level exams from your NOFI course. Each one tests all four skills.' }
     ];
     var html = '<section class="py-section-lg px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">' +
