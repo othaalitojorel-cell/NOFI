@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "site",
   "cleanUrls": false,
+  "functions": {
+    "api/register.py": { "excludeFiles": "{site,email-signature,google-apps-script}/**" }
+  },
   "redirects": [
     { "source": "/", "destination": "/nofi-home/HomeOverview.html", "permanent": false }
   ]

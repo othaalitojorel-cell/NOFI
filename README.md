@@ -107,6 +107,8 @@ The site is deployed on Vercel from the GitHub repo — every push to `main` red
 
 - Pages are served from `site/` (see `vercel.json`); `/` redirects to the Home page.
 - The registration form posts to `api/register.py`, a Vercel Python function.
+  `vercel.json` keeps `site/` out of that function (`excludeFiles`): with the exam recordings in it,
+  it goes over Vercel's size limit and the deploy fails.
 - Vercel has no lasting disk, so the live form needs `NOFI_SHEET_WEBHOOK` set
   (Settings → Environment Variables), then a redeploy. Without it, the form asks students to call.
 
