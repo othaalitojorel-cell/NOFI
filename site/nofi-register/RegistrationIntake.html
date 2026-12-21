@@ -146,6 +146,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..800;1,5..1200,400..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    /* A fieldset is as wide as its widest content by default, and a select is as wide as its
+       longest option: without these, the program list pushes the form off a phone screen. */
+    #register-form fieldset { min-inline-size: 0; }
+    #register-form select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-[100] focus:rounded-full focus:bg-light-primary focus:text-light-on-primary focus:px-gutter-lg focus:py-gutter-sm font-body text-label-lg">Skip to main content</a>
@@ -220,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
           <!-- Form -->
-          <div class="lg:col-span-8">
+          <div class="lg:col-span-8 min-w-0">
             <form id="register-form" novalidate class="flex flex-col gap-gutter-xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl">
               <!-- Spam trap: hidden from people, bots fill it in -->
               <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
@@ -640,6 +646,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     })();
   </script>
+
+  <script src="../assets/menu.js"></script>
 
   <script src="../assets/i18n.js"></script>
 </body></html>

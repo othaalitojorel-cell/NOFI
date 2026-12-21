@@ -25,6 +25,9 @@
     'Registration': 'Inscription',
     'Language switch': 'Choix de la langue',
     'Register now': 'Inscrivez-vous',
+    'Site menu': 'Menu du site',
+    'Open menu': 'Ouvrir le menu',
+    'Close menu': 'Fermer le menu',
     'Northern Ontario French Institute — La langue, La culture, L’avenir. Standard A1–C2 classes and DELF/TCF/TEF preparation in person and online.':
       'Institut français du Nord de l’Ontario — La langue, la culture, l’avenir. Cours réguliers de A1 à C2 et préparation au DELF, TCF et TEF, en personne et en ligne.',
     'Contact, Office & Socials': 'Contact, bureau et réseaux sociaux',
