@@ -92,6 +92,10 @@ converted to mono AAC, 48 kbps):
   `transcriptions/`, `corriges/` (the book's answer key) and `examinateur/` (role-play prices and money).
 - `book/tp-a2/epreuve-1…4/` — DELF A2 tout public: tracks 47–90, eleven per exam (exercise 1: one per
   document; exercise 2: one per pair of questions; exercises 3 and 4: one each); `transcriptions/`, `corriges/`.
+- `book/tp-b1/epreuve-1…4/` — DELF B1 tout public: tracks 37–48, three per exam (one per exercise);
+  `transcriptions/`, `corriges/`.
+- `book/tp-b2/epreuve-1…4/` — DELF B2 tout public: tracks 50–61, three per exam (one per exercise);
+  `transcriptions/`, `corriges/`.
 
 The web pack and the tout public books have an answer key, so those exams are marked automatically. For the junior
 exams (A1 to B2) the student checks each exercise against the transcript and enters the points.

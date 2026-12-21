@@ -555,7 +555,7 @@
           var key = pi + '-' + qi;
           return '<fieldset class="flex flex-wrap items-center gap-gutter-sm py-gutter-sm" data-q="' + key + '">' +
             '<legend class="sr-only">' + esc((part.title ? part.title + ', ' : '') + q.q) + '</legend>' +
-            '<span class="w-24 shrink-0 font-body text-label-lg text-light-on-surface" lang="fr" aria-hidden="true">' + esc(q.q) + '</span>' +
+            '<span class="' + (q.q.length > 14 ? 'w-full' : 'w-24') + ' shrink-0 font-body text-label-lg text-light-on-surface" lang="fr" aria-hidden="true">' + esc(q.q) + '</span>' +
             '<span class="flex flex-wrap gap-gutter-xs">' + q.options.map(function (opt, oi) {
               return '<label class="inline-flex items-center justify-center min-w-[2.75rem] rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs cursor-pointer font-mono text-mono-md hover:border-light-primary has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-light-primary">' +
                 '<input type="radio" class="sr-only" name="q-' + key + '" value="' + oi + '"><span lang="fr">' + esc(opt) + '</span></label>';

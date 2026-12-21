@@ -606,7 +606,129 @@
     ].map(function (x) { return levelExam(B2, x); })
   });
 
+  // ======================= DELF B1 and B2 tout public — four mock exams each, with answer key =======================
+  // One track per listening exercise. The books print each question's points (1 or 1.5), so every key letter
+  // comes with its own points. keys: 'a', 'b', 'c', 'Vrai', 'Faux', 'Oui' or 'Non'.
+  function weighted(title, keys, pts, extra, names) {
+    var part = { title: title, sheet: true, questions: keys.map(function (k, i) {
+      var options = abcOrTrue(k), key = k;
+      if (k.length === 1) { options = names || ABC; key = options['abc'.indexOf(k)]; }
+      return { q: 'Question ' + (i + 1), options: options, answer: options.indexOf(key), points: pts[i] };
+    }) };
+    for (var e in extra) part[e] = extra[e];
+    return part;
+  }
+  function letters(s) {
+    return s.split(' ').map(function (k) { return k === 'V' ? 'Vrai' : k === 'F' ? 'Faux' : k; });
+  }
+  function tpListening(dir, x) {
+    return x.co.map(function (c, i) {
+      var t = x.first + i;
+      return weighted('Exercice ' + (i + 1), letters(c[0]), c[1], { audio: trackAudio(dir, [['Piste ' + t, t]]), plays: 1 });
+    });
+  }
+  // B1 reading, exercise 1: four adverts, four criteria, Oui or Non (half a point each).
+  function advertGrid(criteria, rows) {
+    var qs = [];
+    rows.forEach(function (row, a) {
+      row.split('').forEach(function (k, c) {
+        qs.push({ q: 'Annonce ' + (a + 1) + ' · ' + criteria[c], options: YESNO, answer: k === 'O' ? 0 : 1, points: 0.5 });
+      });
+    });
+    return { title: 'Exercice 1', sheet: true, instructions: 'Pour chaque annonce, cochez OUI si elle correspond au critère ou NON si elle ne correspond pas.', questions: qs };
+  }
+
+  var TP_B1 = [
+    { n: 1, first: 37, transcript: [15, 16], key: 36,
+      co: [['a b a c b b', [1, 1, 1, 1.5, 1.5, 1]], ['a c a b c c c', [1, 1.5, 1.5, 1, 1.5, 1, 1.5]], ['a a b a a c a', [1, 1.5, 1, 1, 1.5, 1.5, 1.5]]],
+      criteria: ['Repas collectif', 'Réalisation pratique', 'Activité d’apprentissage', 'Personnes peu sportives'], grid: ['ONOO', 'NONN', 'OOOO', 'ONNO'],
+      ce: [['V b a F V b c', [1, 1, 1.5, 1, 1, 1, 1.5]], ['F c F b a c F', [1, 1.5, 1, 1.5, 1.5, 1.5, 1]]] },
+    { n: 2, first: 40, transcript: [16, 17], key: 36,
+      co: [['c a c b b a', [1, 1, 1, 1.5, 1.5, 1]], ['a a b b c a c', [1.5, 1, 1.5, 1, 1, 1.5, 1.5]], ['b b a c a c b', [1.5, 1, 1, 1, 1.5, 1.5, 1.5]]],
+      criteria: ['Après 18 heures', 'Activité collective', 'Sans achat de matériel', 'Fait travailler tout le corps'], grid: ['OOOO', 'NONO', 'ONNO', 'OONN'],
+      ce: [['c c a V F c V', [1, 1.5, 1, 1, 1, 1.5, 1]], ['c V a V b F a', [1.5, 1, 1.5, 1, 1.5, 1, 1.5]]] },
+    { n: 3, first: 43, transcript: [18, 19], key: 37,
+      co: [['a a c c c b', [1.5, 1, 1, 1, 1, 1.5]], ['b b c a a b b', [1, 1, 1.5, 1.5, 1.5, 1.5, 1]], ['c c a b a a c', [1, 1, 1.5, 1, 1.5, 1.5, 1.5]]],
+      criteria: ['Maintenant', 'À l’accueil', 'Du lundi au vendredi', 'Transport en commun proche'], grid: ['OONO', 'NONN', 'NOOO', 'ONNN'],
+      ce: [['b V F b F c c', [1, 1, 1, 1, 1, 1.5, 1.5]], ['c V a c V F a', [1.5, 1, 1.5, 1.5, 1, 1, 1.5]]] },
+    { n: 4, first: 46, transcript: [19, 20], key: 37,
+      co: [['c a b c a a', [1, 1, 1.5, 1.5, 1, 1]], ['c a c c a c b', [1, 1.5, 1, 1, 1.5, 1.5, 1.5]], ['b b c a a a c', [1, 1.5, 1.5, 1, 1, 1.5, 1.5]]],
+      criteria: ['Sans inscription', 'Douches sur place', 'Ouvert sept jours sur sept', 'Parking voitures gratuit'], grid: ['OOON', 'OOON', 'NNNO', 'NONO'],
+      ce: [['V V c b a a V', [1, 1, 1, 1.5, 1, 1.5, 1]], ['F V c c c c V', [1, 1, 1.5, 1.5, 1.5, 1.5, 1]]] }
+  ];
+  var TP_B2 = [
+    { n: 1, first: 50, transcript: [24, 26], names: ['Lily', 'Nadia', 'Clément'],
+      co: [['c a c b b c b', [1.5, 1, 1, 1, 1.5, 1.5, 1.5]], ['c b a b a b b', [1, 1, 1, 1.5, 1.5, 1.5, 1.5]], ['a a c b a b', [1, 1.5, 1, 1, 1.5, 1]]],
+      ce: [['a b c b b a a', [1, 1, 1.5, 1.5, 1.5, 1.5, 1]], ['c c a a b c c', [1, 1.5, 1, 1.5, 1, 1.5, 1.5]], ['b a a c b c', [1, 1, 1, 1.5, 1, 1.5]]] },
+    { n: 2, first: 53, transcript: [26, 28], names: ['Adam', 'Jérémy', 'Soumaya'],
+      co: [['b b a c c b c', [1, 1, 1, 1.5, 1.5, 1.5, 1.5]], ['a c c a b a a', [1, 1.5, 1, 1, 1.5, 1.5, 1.5]], ['b c b a b a', [1, 1, 1.5, 1, 1.5, 1]]],
+      ce: [['c c b a b a b', [1, 1.5, 1, 1.5, 1, 1.5, 1.5]], ['a b a c b c c', [1, 1, 1.5, 1.5, 1.5, 1.5, 1]], ['b c a b a c', [1.5, 1, 1.5, 1, 1, 1]]] },
+    { n: 3, first: 56, transcript: [29, 31], names: ['Klara', 'Yannick', 'Agostino'],
+      co: [['c b a b a a b', [1, 1, 1.5, 1.5, 1, 1.5, 1.5]], ['a b a c c a a', [1, 1, 1.5, 1.5, 1, 1.5, 1.5]], ['a b c a a c', [1.5, 1, 1, 1.5, 1, 1]]],
+      ce: [['c b a b a c b', [1, 1.5, 1, 1.5, 1, 1.5, 1.5]], ['c b c c a b c', [1, 1.5, 1, 1.5, 1.5, 1, 1.5]], ['c b a a c b', [1, 1.5, 1, 1, 1.5, 1]]] },
+    { n: 4, first: 59, transcript: [31, 34], names: ['Léo', 'Asmaa', 'Émeline'],
+      co: [['b b a c c b c', [1, 1.5, 1.5, 1, 1, 1.5, 1.5]], ['b c b a c a a', [1, 1.5, 1, 1, 1.5, 1.5, 1.5]], ['b a b c a a', [1, 1.5, 1, 1, 1.5, 1]]],
+      ce: [['b c a b a a c', [1.5, 1, 1.5, 1, 1.5, 1, 1.5]], ['c b c a c c a', [1, 1.5, 1, 1.5, 1, 1.5, 1.5]], ['b a b c a c', [1, 1, 1.5, 1, 1, 1.5]]] }
+  ];
+  function tpUpperExam(id, level, L, minutes, x, reading, key, speak, tasks) {
+    var root = 'tp-' + id, dir = root + '/epreuve-' + x.n;
+    return {
+      id: 'book-tp-' + id + '-' + x.n, title: 'Épreuve blanche ' + x.n, kind: 'mock', scoring: 'delf',
+      intro: 'Mock exam ' + x.n + ' from the DELF ' + level + ' tout public book, with the original recordings. Listening and reading are marked with the book’s answer key.',
+      sections: [
+        {
+          skill: 'listening', minutes: minutes[0], points: 25,
+          pages: pages(dir, 1, 3),
+          instructions: 'Une piste par exercice. Chaque piste contient les consignes, les pauses et les écoutes : écoutez-la une fois, sans l’arrêter si possible.',
+          parts: tpListening(dir, x),
+          keyPages: pages(root + '/transcriptions', x.transcript[0], x.transcript[1]), keyLabel: 'Transcript of the recordings'
+        },
+        {
+          skill: 'reading', minutes: minutes[1], points: 25,
+          pages: pages(dir, 4, 9),
+          instructions: 'Lisez les documents des pages du livre et répondez aux questions sur la feuille de réponses.',
+          parts: reading,
+          keyPages: pageList(root + '/corriges', [key]), keyLabel: 'The book’s answer key'
+        },
+        {
+          skill: 'writing', minutes: minutes[2], points: 25, rubric: L.writingRubric,
+          pages: pages(dir, 9, 9),
+          instructions: WRITING,
+          tasks: tasks
+        },
+        {
+          skill: 'speaking', minutes: minutes[3], points: 25, rubric: L.speakingRubric, prep: L.prep,
+          pages: pages(dir, speak[0], speak[1]),
+          instructions: L.speakingIntro,
+          tasks: L.speakingTasks
+        }
+      ]
+    };
+  }
+  E.tracks.push({
+    id: 'book-delf-b1-tp', group: 'book', name: 'DELF B1 tout public', level: 'B1',
+    blurb: 'The four mock exams of the DELF B1 tout public book, marked with its answer key.',
+    tests: TP_B1.map(function (x) {
+      var reading = [advertGrid(x.criteria, x.grid)].concat(x.ce.map(function (c, i) { return weighted('Exercice ' + (i + 2), letters(c[0]), c[1]); }));
+      return tpUpperExam('b1', 'B1', B1, B1.minutes, x, reading, x.key, [10, 11], [
+        { title: 'Production écrite', prompt: 'Écrivez le texte demandé sur la page du livre (160 mots minimum).', minWords: 160 }
+      ]);
+    })
+  });
+  E.tracks.push({
+    id: 'book-delf-b2-tp', group: 'book', name: 'DELF B2 tout public', level: 'B2',
+    blurb: 'The four mock exams of the DELF B2 tout public book, marked with its answer key.',
+    tests: TP_B2.map(function (x) {
+      var reading = x.ce.map(function (c, i) {
+        return i < 2 ? weighted('Exercice ' + (i + 1), letters(c[0]), c[1])
+          : weighted('Exercice 3', letters(c[0]), c[1], { instructions: 'Pour chaque affirmation, choisissez la personne du forum.' }, x.names);
+      });
+      // 35 minutes of listening: the three recordings alone last up to 30.
+      return tpUpperExam('b2', 'B2', B2, [35, 60, 60, 20], x, reading, 46, [10, 10], B2.writingTasks);
+    })
+  });
+
   // Book tracks in level order: A1 (junior, web pack, tout public), A2, B1, B2.
-  var ORDER = ['book-delf-a1-junior', 'book-delf-a1-web', 'book-delf-a1-tp', 'book-delf-a2-junior', 'book-delf-a2-tp', 'book-delf-b1-junior', 'book-delf-b2-junior'];
+  var ORDER = ['book-delf-a1-junior', 'book-delf-a1-web', 'book-delf-a1-tp', 'book-delf-a2-junior', 'book-delf-a2-tp', 'book-delf-b1-junior', 'book-delf-b1-tp', 'book-delf-b2-junior', 'book-delf-b2-tp'];
   E.tracks.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
 })();
