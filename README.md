@@ -70,6 +70,27 @@ Answers and scores stay in the student's browser — nothing is sent to NOFI.
 - French for the interface is in `site/assets/i18n.js` (the exam texts themselves are already in French).
 - The answer keys are in the page's code, so this is for practice, not for graded exams.
 
+### Book exams (DELF A1, A2 and B1 junior/scolaire)
+
+`site/nofi-exams/content/book.js` adds the material from the DELF A1 junior/scolaire book: its four
+mock exams, its web mock exams 1 and 2, and its practice activities. These use the book's own pages
+and recordings, stored in `site/nofi-exams/book/` (pages rendered from the PDFs as JPG; audio
+converted to mono AAC, 48 kbps):
+
+- `book/junior/epreuve-1…4/` — exam pages, and the whole listening paper on one track (98–101).
+- `book/junior/activites-co|ce|pe|po/` — activity pages; listening tracks 15–24 (Part A),
+  37–42 (B), 56–62 (C), 93–95 (E). Also `transcriptions/`, `lexique/`, `grille-po/`.
+- `book/web/epreuve-1|2/` — web exam pages, one track per listening exercise (1–5 and 6–10);
+  `corriges/` and `transcriptions/`.
+- `book/junior-a2/epreuve-1…4/` — DELF A2 junior/scolaire: tracks 95–98 and 99–102 (one per
+  exercise) for exams 1–2, one whole-paper track for exams 3 (103) and 4 (104).
+- `book/junior-b1/epreuve-1…4/` — DELF B1 junior/scolaire: tracks 44–55, three per exam.
+  Both levels also have `transcriptions/`, `lexique/` and `grille-po/`.
+
+Only the web pack has an answer key, so the web exams are marked automatically. For the junior
+exams (A1, A2 and B1) the student checks each exercise against the transcript and enters the points.
+This is a publisher's copyrighted material: check NOFI's licence before putting it on the public site.
+
 ## Live site (Vercel)
 
 The site is deployed on Vercel from the GitHub repo — every push to `main` redeploys it.

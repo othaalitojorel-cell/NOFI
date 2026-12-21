@@ -78,8 +78,23 @@
     return qs;
   }
   function sectionPoints(section) { return section.points || 25; }
+  function isQuiz(section) { return section.skill === 'listening' || section.skill === 'reading'; }
+  function hasAudio(section) { return (section.parts || []).some(function (p) { return p.audio; }); }
+  // Book pages (images of the publisher's PDF), shown at full width; a click opens the page alone.
+  function pagesHtml(pages, label) {
+    return '<div class="flex flex-col gap-gutter-md">' + pages.map(function (src, i) {
+      return '<figure class="' + CARD + ' overflow-hidden"><a href="' + esc(src) + '" target="_blank" rel="noopener" title="Open the page on its own">' +
+        '<img src="' + esc(src) + '" alt="' + esc((label || 'Book page') + ' ' + (i + 1)) + '" loading="lazy" decoding="async" class="block w-full h-auto"></a></figure>';
+    }).join('') + '</div>';
+  }
+  function refHtml(section, open) {
+    if (!section.keyPages) return '';
+    return '<details class="' + CARD + ' p-gutter-md"' + (open ? ' open' : '') + '><summary class="cursor-pointer font-body text-label-lg text-light-primary">' + esc(section.keyLabel || 'Answer key') + '</summary>' +
+      '<div class="mt-gutter-md">' + pagesHtml(section.keyPages, section.keyLabel || 'Answer key') + '</div></details>';
+  }
   function sectionCount(section) {
-    if (section.skill === 'listening' || section.skill === 'reading') return questionsOf(section).length;
+    if (section.practice) return (section.parts || []).reduce(function (a, p) { return a + (p.audio ? p.audio.length : 0); }, 0);
+    if (isQuiz(section)) return questionsOf(section).length;
     return (section.tasks || []).length;
   }
 
@@ -100,7 +115,8 @@
   function testSummary(test) {
     var r = allResults()[test.id] || {};
     var done = 0, score = 0, max = 0, minOk = true;
-    test.sections.forEach(function (s) {
+    var scored = test.sections.filter(function (s) { return !s.practice; });
+    scored.forEach(function (s) {
       var res = r[s.skill];
       max += sectionPoints(s);
       if (res && res.final) {
@@ -109,13 +125,13 @@
         if (test.scoring === 'delf' && res.score < 5) minOk = false;
       }
     });
-    var complete = done === test.sections.length;
+    var complete = scored.length > 0 && done === scored.length;
     var passed = null;
     if (complete) {
       if (test.scoring === 'delf') passed = score >= max / 2 && minOk;
       else if (test.scoring === 'nofi') passed = score / max >= NOFI_PASS;
     }
-    return { done: done, total: test.sections.length, score: score, max: max, complete: complete, passed: passed, minOk: minOk };
+    return { done: done, total: scored.length, score: score, max: max, complete: complete, passed: passed, minOk: minOk };
   }
 
   // ---------- in-progress run ----------
@@ -181,6 +197,17 @@
     next();
   }
 
+  // ---------- book recordings (listening) ----------
+  var player = null; // the recording now playing: { audio, key }
+  function stopAudio() {
+    if (!player) return;
+    var a = player.audio;
+    player = null;
+    a.pause();
+    a.removeAttribute('src');
+    a.load();
+  }
+
   // ---------- recording (speaking) ----------
   var recordings = {}; // taskIndex -> blob URL (kept in memory only)
   var recorder = null, recStream = null, recTimer = null;
@@ -211,13 +238,14 @@
   var CARD = 'rounded-md border border-light-outline-variant bg-light-surface-container-lowest';
 
   function kindLabel(kind) {
-    return kind === 'assignment' ? 'Assignment' : kind === 'exam' ? 'Final exam' : 'Mock exam';
+    return kind === 'assignment' ? 'Assignment' : kind === 'exam' ? 'Final exam' : kind === 'practice' ? 'Book activities' : 'Mock exam';
   }
 
   // ---------- page: exam centre ----------
   function renderHub() {
     var groups = [
       { id: 'official', eyebrow: 'OFFICIAL EXAM PRACTICE', title: 'DELF, TCF and TEF mock exams', text: 'Timed practice in the format of the real exam, with the four skills scored the way the examiners do it.' },
+      { id: 'book', eyebrow: 'FROM THE DELF A1 BOOK', title: 'Book mock exams with the original recordings', text: 'The mock exams and activities from the DELF A1 junior/scolaire book and its web pack. You see the book’s pages, hear its recordings and fill in an answer sheet against the clock.' },
       { id: 'nofi', eyebrow: 'NOFI COURSE WORK', title: 'NOFI A1 and A2 assignments and exams', text: 'The assignments and end-of-level exams from your NOFI course. Each one tests all four skills.' }
     ];
     var html = '<section class="py-section-lg px-page-margin bg-light-surface-container-low border-b border-light-outline-variant">' +
@@ -231,13 +259,14 @@
       '<h2 class="font-title text-title-lg text-light-primary">How it works</h2>' +
       '<ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">' +
       li('timer', 'The timer starts when you press Start and keeps running if you leave the page. When it reaches zero, your answers are handed in.') +
-      li('headphones', 'Listening recordings are read aloud by your browser’s French voice. As in the real exams, DELF and NOFI recordings play twice, TCF and TEF recordings once.') +
+      li('headphones', 'The book exams use the book’s original recordings. The other tests are read aloud by your browser’s French voice: DELF and NOFI recordings play twice, TCF and TEF recordings once.') +
       li('fact_check', 'Listening and reading are marked for you. For writing and speaking, you score yourself with the examiner’s rubric and compare with a model answer.') +
       li('lock', 'Your answers and scores stay on this device. Nothing is sent to NOFI.') +
       '</ul></aside></div></section>';
 
     groups.forEach(function (g) {
       var tracks = DATA.tracks.filter(function (t) { return t.group === g.id; });
+      if (!tracks.length) return;
       html += '<section class="py-section-lg px-page-margin ' + (g.id === 'nofi' ? 'bg-light-surface-container-low border-y border-light-outline-variant' : 'bg-light-surface') + '">' +
         '<div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">' +
         '<div class="flex flex-col gap-gutter-sm max-w-3xl">' +
@@ -266,10 +295,10 @@
           ? (s.passed === null ? chip('<span>' + Math.round(s.score / s.max * 100) + '%</span>', 'good')
             : s.passed ? chip('<span>Passed</span>', 'good') : chip('<span>Not yet</span>', 'red'))
           : s.done ? chip('<span>' + s.done + ' / ' + s.total + '</span>') : '';
-        var mins = test.sections.reduce(function (a, sec) { return a + sec.minutes; }, 0);
+        var mins = test.sections.reduce(function (a, sec) { return a + (sec.practice ? 0 : sec.minutes); }, 0);
         return '<li><a href="#/t/' + test.id + '" class="group flex items-center justify-between gap-gutter-md py-gutter-md">' +
           '<span class="flex flex-col gap-gutter-xs"><span class="font-body text-label-lg text-light-on-surface group-hover:text-light-primary">' + esc(test.title) + '</span>' +
-          '<span class="flex flex-wrap items-center gap-gutter-sm font-body text-label-sm text-light-on-surface-variant"><span>' + kindLabel(test.kind) + '</span><span aria-hidden="true">·</span><span class="font-mono">' + mins + ' min</span></span></span>' +
+          '<span class="flex flex-wrap items-center gap-gutter-sm font-body text-label-sm text-light-on-surface-variant"><span>' + kindLabel(test.kind) + '</span>' + (mins ? '<span aria-hidden="true">·</span><span class="font-mono">' + mins + ' min</span>' : '') + '</span></span>' +
           '<span class="flex items-center gap-gutter-sm shrink-0">' + status + '<span class="material-symbols-outlined text-light-secondary transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span></span>' +
           '</a></li>';
       }).join('') + '</ul></article>';
@@ -294,12 +323,14 @@
       var meta = SKILLS[sec.skill];
       var res = r[sec.skill];
       var status;
-      if (inRun === sec.skill) status = chip('<span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span><span>In progress</span>', 'red');
+      if (sec.practice) status = chip('<span>Practice</span>', 'navy');
+      else if (inRun === sec.skill) status = chip('<span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span><span>In progress</span>', 'red');
       else if (res && res.final) status = chip('<span>' + fmtScore(res.score) + ' / ' + sectionPoints(sec) + '</span>', 'good');
       else if (res) status = chip('<span>Score it</span>', 'red');
       else status = chip('<span>Not started</span>');
       var count = sectionCount(sec);
-      var unit = sec.skill === 'listening' || sec.skill === 'reading' ? (count === 1 ? 'question' : 'questions') : (count === 1 ? 'task' : 'tasks');
+      var unit = sec.practice ? (count === 1 ? 'recording' : 'recordings') : isQuiz(sec) ? (count === 1 ? 'question' : 'questions') : (count === 1 ? 'task' : 'tasks');
+      var pages = (sec.pages || []).length;
       html += '<a href="#/t/' + test.id + '/' + sec.skill + '" class="group ' + CARD + ' p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary transition-colors duration-state-change">' +
         '<div class="flex items-start justify-between gap-gutter-sm">' +
         '<span class="flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary"><span class="material-symbols-outlined" aria-hidden="true">' + meta.icon + '</span></span>' +
@@ -307,13 +338,17 @@
         '<div class="flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">' + (i + 1 < 10 ? '0' : '') + (i + 1) + ' · <span lang="fr">' + meta.fr + '</span></span>' +
         '<h2 class="font-title text-title-lg text-light-primary">' + meta.en + '</h2></div>' +
         '<div class="flex flex-wrap items-center gap-gutter-md font-body text-label-sm text-light-on-surface-variant mt-auto">' +
-        '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span><span class="font-mono">' + sec.minutes + ' min</span></span>' +
-        '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span><span class="font-mono">' + count + '</span> <span>' + unit + '</span></span>' +
-        '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">grade</span><span class="font-mono">/' + sectionPoints(sec) + '</span></span>' +
+        (sec.practice
+          ? '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_stories</span><span class="font-mono">' + pages + '</span> <span>' + (pages === 1 ? 'page' : 'pages') + '</span></span>' +
+            (count ? '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">headphones</span><span class="font-mono">' + count + '</span> <span>' + unit + '</span></span>' : '')
+          : '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span><span class="font-mono">' + sec.minutes + ' min</span></span>' +
+            '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span><span class="font-mono">' + count + '</span> <span>' + unit + '</span></span>' +
+            '<span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">grade</span><span class="font-mono">/' + sectionPoints(sec) + '</span></span>') +
         '</div></a>';
     });
     html += '</div>';
 
+    if (!s.total) { html += '</div></section>'; app.innerHTML = html; document.title = 'NOFI — ' + test.title; return; }
     // Total
     var pct = s.max ? Math.round(s.score / s.max * 100) : 0;
     var verdict = '';
@@ -342,7 +377,9 @@
     document.title = 'NOFI — ' + test.title + ' — ' + L(SKILLS[section.skill].en, SKILLS[section.skill].fr);
     var res = resultFor(test.id, section.skill);
     var active = run && run.testId === test.id && run.skill === section.skill;
-    if (active) {
+    if (section.practice) {
+      renderPractice(test, section);
+    } else if (active) {
       if (Date.now() >= run.endsAt) { finishSection(test, section, true); return; }
       renderRunning(test, section);
     } else if (res && !res.final) {
@@ -371,7 +408,7 @@
       '<section class="py-section px-page-margin bg-light-surface"><div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">' +
       '<div class="' + CARD + ' p-gutter-xl flex flex-col gap-gutter-lg">' +
       '<dl class="grid grid-cols-3 gap-gutter-md">' +
-      stat('Time', section.minutes + ' min') + stat(section.skill === 'listening' || section.skill === 'reading' ? 'Questions' : 'Tasks', String(sectionCount(section))) + stat('Points', String(sectionPoints(section))) +
+      stat('Time', section.minutes + ' min') + stat(isQuiz(section) ? 'Questions' : 'Tasks', String(sectionCount(section))) + stat('Points', String(sectionPoints(section))) +
       '</dl>' +
       '<div class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant" lang="fr"><h2 class="font-title text-title-md text-light-primary" lang="en">Instructions</h2>' + paras(section.instructions) + '</div>' +
       skillNote(section) +
@@ -391,6 +428,9 @@
     return '<div class="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-md"><dt class="font-body text-label-sm text-light-on-surface-variant">' + label + '</dt><dd class="font-mono text-mono-md text-light-primary">' + esc(value) + '</dd></div>';
   }
   function skillNote(section) {
+    if (section.skill === 'listening' && hasAudio(section)) {
+      return '<p class="flex gap-gutter-sm font-body text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">volume_up</span><span>' + ((section.parts[0].plays || 2) === 1 ? 'Turn your sound on. You hear the book’s original recording. It plays once and already contains the pauses and repeats of the real exam; you can pause it.' : 'Turn your sound on. You hear the book’s original recordings, and you can play each one twice.') + '</span></p>';
+    }
     if (section.skill === 'listening') {
       return speech
         ? '<p class="flex gap-gutter-sm font-body text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">volume_up</span><span>' + ((section.parts[0].plays || 2) === 1 ? 'Turn your sound on. Each recording is read by your browser’s French voice and plays only once, as in the real test.' : 'Turn your sound on. Each recording is read by your browser’s French voice and can be played twice.') + '</span></p>'
@@ -428,12 +468,13 @@
       '<span role="timer" aria-live="off" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-on-primary/10 px-gutter-md py-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span><span id="exam-clock" class="font-mono text-title-md tabular-nums">--:--</span></span>' +
       '</span></div></div>';
     var body = '';
-    if (section.skill === 'listening' || section.skill === 'reading') body = renderQuestions(section);
+    if (isQuiz(section)) body = renderQuestions(section);
     else if (section.skill === 'writing') body = renderWritingTasks(section);
     else body = renderSpeakingTasks(section);
+    if (section.pages) body = bookColumns(section.pages, body);
 
     app.innerHTML = bar + sectionHeader(test, section) +
-      '<section class="py-section px-page-margin bg-light-surface"><div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">' +
+      '<section class="py-section px-page-margin bg-light-surface"><div class="' + (section.pages ? 'max-w-7xl' : 'max-w-4xl') + ' mx-auto flex flex-col gap-gutter-xl">' +
       body +
       '<div id="exam-timeup" class="hidden rounded-md border border-light-secondary bg-light-secondary-container p-gutter-md font-body text-body-md text-light-on-secondary-container" role="alert"></div>' +
       '<div class="flex flex-wrap items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">' +
@@ -445,6 +486,13 @@
     tick(test, section);
     clearInterval(timerId);
     timerId = setInterval(function () { tick(test, section); }, 1000);
+  }
+
+  // The book's pages on the left (they scroll on their own), the answer sheet on the right.
+  function bookColumns(pages, right) {
+    return '<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-gutter-xl items-start">' +
+      '<div class="lg:sticky lg:top-36 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto lg:pr-gutter-sm" tabindex="0" aria-label="Exam pages">' + pagesHtml(pages, 'Exam page') + '</div>' +
+      '<div class="flex flex-col gap-gutter-xl">' + right + '</div></div>';
   }
 
   function tick(test, section) {
@@ -476,19 +524,44 @@
         (part.title ? '<h2 class="font-title text-title-lg text-light-primary" lang="fr">' + esc(part.title) + '</h2>' : '') +
         (part.instructions ? '<p class="font-body text-body-md text-light-on-surface-variant" lang="fr">' + esc(part.instructions) + '</p>' : '') + '</div>';
       var media = '';
-      if (section.skill === 'listening') {
+      if (section.skill === 'listening' && part.audio) {
+        media = '<div class="rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">' + part.audio.map(function (a, ai) {
+          var key = pi + '.' + ai;
+          return '<div class="flex flex-wrap items-center gap-gutter-md">' +
+            (a.label ? '<span class="font-body text-label-lg text-light-on-surface" lang="fr">' + esc(a.label) + '</span>' : '') +
+            '<button type="button" data-act="play" data-part="' + pi + '" data-key="' + key + '" class="' + BTN_NAVY + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true" data-role="icon">play_arrow</span><span data-role="label">Play the recording</span></button>' +
+            '<span class="font-body text-label-sm text-light-on-surface-variant"><span>Plays left:</span> <span class="font-mono" data-plays="' + key + '">' + (part.plays || 2) + '</span></span>' +
+            '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-prog="' + key + '"></span>' +
+            '<p class="hidden w-full font-body text-label-sm text-light-secondary" data-err="' + key + '" role="alert"></p></div>';
+        }).join('') + '</div>';
+      } else if (section.skill === 'listening' && part.script) {
         var plays = part.plays || 2;
         media = '<div class="rounded-md bg-light-surface-container-low p-gutter-lg flex flex-wrap items-center gap-gutter-md">' +
-          (speech ? '<button type="button" data-act="play" data-part="' + pi + '" class="' + BTN_NAVY + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span><span data-role="label">Play the recording</span></button>' +
+          (speech ? '<button type="button" data-act="play" data-part="' + pi + '" data-key="' + pi + '" class="' + BTN_NAVY + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true" data-role="icon">play_arrow</span><span data-role="label">Play the recording</span></button>' +
             '<span class="font-body text-label-sm text-light-on-surface-variant"><span>Plays left:</span> <span class="font-mono" data-plays="' + pi + '">' + plays + '</span></span>' : '') +
           (speech ? '<div class="w-full" data-script="' + pi + '"></div>' : '') +
           (!speech ? '<details class="w-full"><summary class="cursor-pointer font-body text-label-lg text-light-primary">Read the script</summary><div class="mt-gutter-sm font-body text-body-md" lang="fr">' + scriptHtml(part) + '</div></details>' : '') +
           '</div>';
-      } else {
+      } else if (part.text) {
         media = '<article class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-sm font-body text-body-lg text-light-on-surface" lang="fr">' +
           (part.doc ? '<span class="w-fit rounded-sm bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant">' + esc(part.doc) + '</span>' : '') +
           (part.heading ? '<h3 class="font-title text-title-md text-light-primary">' + esc(part.heading) + '</h3>' : '') +
           '<div class="flex flex-col gap-gutter-sm">' + paras(part.text) + '</div></article>';
+      }
+      if (part.pages) media += pagesHtml(part.pages, 'Page');
+      if (part.sheet) {
+        var rows = part.questions.map(function (q, qi) {
+          n++;
+          var key = pi + '-' + qi;
+          return '<fieldset class="flex flex-wrap items-center gap-gutter-sm py-gutter-sm" data-q="' + key + '">' +
+            '<legend class="sr-only">' + esc((part.title ? part.title + ', ' : '') + q.q) + '</legend>' +
+            '<span class="w-24 shrink-0 font-body text-label-lg text-light-on-surface" lang="fr" aria-hidden="true">' + esc(q.q) + '</span>' +
+            '<span class="flex flex-wrap gap-gutter-xs">' + q.options.map(function (opt, oi) {
+              return '<label class="inline-flex items-center justify-center min-w-[2.75rem] rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs cursor-pointer font-mono text-mono-md hover:border-light-primary has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary has-[:checked]:border-light-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-light-primary">' +
+                '<input type="radio" class="sr-only" name="q-' + key + '" value="' + oi + '"><span lang="fr">' + esc(opt) + '</span></label>';
+            }).join('') + '</span></fieldset>';
+        }).join('');
+        return '<div class="flex flex-col gap-gutter-md' + (pi ? ' border-t border-light-outline-variant pt-gutter-lg' : '') + '">' + head + media + '<div class="flex flex-col divide-y divide-light-outline-variant">' + rows + '</div></div>';
       }
       var qs = part.questions.map(function (q, qi) {
         n++;
@@ -545,7 +618,7 @@
   function restoreAnswers(section) {
     var a = run.answers || {};
     Object.keys(a).forEach(function (k) {
-      if (section.skill === 'listening' || section.skill === 'reading') {
+      if (isQuiz(section)) {
         var el = app.querySelector('input[name="q-' + k + '"][value="' + a[k] + '"]');
         if (el) el.checked = true;
       } else if (section.skill === 'writing') {
@@ -556,24 +629,38 @@
         if (cb) cb.checked = !!a[k];
       }
     });
-    Object.keys(run.plays || {}).forEach(function (pi) {
-      var left = (sectionPlays(section, pi)) - run.plays[pi];
-      var el = app.querySelector('[data-plays="' + pi + '"]');
+    Object.keys(run.plays || {}).forEach(function (key) {
+      var left = sectionPlays(section, key) - run.plays[key];
+      var el = app.querySelector('[data-plays="' + key + '"]');
       if (el) el.textContent = Math.max(0, left);
-      if (left <= 0) disablePlay(pi);
+      if (left <= 0) disablePlay(key);
     });
     Object.keys(recordings).forEach(function (ti) { showRecording(ti); });
   }
-  function sectionPlays(section, pi) { return section.parts[pi].plays || 2; }
-  function disablePlay(pi) {
-    var btn = app.querySelector('button[data-act="play"][data-part="' + pi + '"]');
-    if (btn) { btn.disabled = true; btn.querySelector('[data-role="label"]').textContent = 'No plays left'; }
+  function sectionPlays(section, key) { return section.parts[parseInt(key, 10)].plays || 2; }
+  function disablePlay(key) {
+    var btn = app.querySelector('button[data-act="play"][data-key="' + key + '"]');
+    if (btn) { btn.disabled = true; setPlayLabel(btn, 'No plays left', 'play_arrow'); }
+  }
+  function setPlayLabel(btn, text, icon) {
+    btn.querySelector('[data-role="label"]').textContent = text;
+    var ic = btn.querySelector('[data-role="icon"]');
+    if (ic && icon) ic.textContent = icon;
+  }
+  function refreshPlayButtons(section) {
+    app.querySelectorAll('button[data-act="play"]').forEach(function (b) {
+      var k = b.getAttribute('data-key');
+      var used = (run && run.plays[k]) || 0;
+      var l = sectionPlays(section, k) - used;
+      b.disabled = l <= 0;
+      setPlayLabel(b, l <= 0 ? 'No plays left' : used ? 'Play again' : 'Play the recording', 'play_arrow');
+    });
   }
   function updateProgress(section) {
     var el = document.getElementById('exam-progress');
     if (!el || !run) return;
     var total = sectionCount(section), done = 0;
-    if (section.skill === 'listening' || section.skill === 'reading') done = Object.keys(run.answers).length;
+    if (isQuiz(section)) done = Object.keys(run.answers).length;
     else if (section.skill === 'writing') done = section.tasks.filter(function (t, i) { return words(run.answers[i]) > 0; }).length;
     else done = section.tasks.filter(function (t, i) { return run.answers[i]; }).length;
     el.textContent = done + ' / ' + total;
@@ -627,6 +714,7 @@
     if (!run) return;
     var test = TESTS[run.testId], section = sectionOf(test, run.skill);
     var pi = btn.getAttribute('data-part');
+    if (section.parts[pi].audio) { playRecording(btn, section, btn.getAttribute('data-key')); return; }
     var used = run.plays[pi] || 0, max = sectionPlays(section, pi);
     if (used >= max) return;
     run.plays[pi] = used + 1;
@@ -646,13 +734,63 @@
         if (playsEl) playsEl.textContent = max - used;
         showScript(section, pi);
       }
-      app.querySelectorAll('button[data-act="play"]').forEach(function (b) {
-        var p = b.getAttribute('data-part');
-        var l = sectionPlays(section, p) - (run && run.plays[p] || 0);
-        b.disabled = l <= 0;
-        b.querySelector('[data-role="label"]').textContent = l <= 0 ? 'No plays left' : (run && run.plays[p] ? 'Play again' : 'Play the recording');
-      });
+      refreshPlayButtons(section);
     });
+  }
+
+  // A book recording: the play is counted once sound starts. While it plays, the button pauses and resumes it.
+  function playRecording(btn, section, key) {
+    if (player && player.key === key) {
+      if (player.audio.paused) player.audio.play(); else player.audio.pause();
+      return;
+    }
+    if (player) return;
+    var max = sectionPlays(section, key), used = run.plays[key] || 0;
+    if (used >= max) return;
+    var parts = key.split('.');
+    var audio = new Audio(section.parts[parts[0]].audio[+parts[1] || 0].src);
+    audio.preload = 'auto';
+    player = { audio: audio, key: key };
+    var started = false;
+    var prog = app.querySelector('[data-prog="' + key + '"]');
+    var err = app.querySelector('[data-err="' + key + '"]');
+    if (err) err.classList.add('hidden');
+    app.querySelectorAll('button[data-act="play"]').forEach(function (b) { if (b !== btn) b.disabled = true; });
+    setPlayLabel(btn, 'Loading…', 'hourglass_top');
+    function mine() { return player && player.audio === audio; }
+    audio.addEventListener('playing', function () {
+      if (!mine()) return;
+      if (!started && run) {
+        started = true;
+        run.plays[key] = used + 1;
+        saveRun();
+        var el = app.querySelector('[data-plays="' + key + '"]');
+        if (el) el.textContent = max - run.plays[key];
+      }
+      setPlayLabel(btn, 'Pause', 'pause');
+    });
+    audio.addEventListener('pause', function () { if (mine() && !audio.ended) setPlayLabel(btn, 'Resume', 'play_arrow'); });
+    audio.addEventListener('timeupdate', function () {
+      if (mine() && prog && isFinite(audio.duration)) prog.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+    });
+    audio.addEventListener('ended', function () {
+      if (!mine()) return;
+      player = null;
+      if (prog) prog.textContent = '';
+      refreshPlayButtons(section);
+    });
+    audio.addEventListener('error', function () {
+      if (!mine()) return;
+      player = null;
+      if (prog) prog.textContent = '';
+      if (err) {
+        err.textContent = started ? 'The recording stopped. Check your connection; you can play it again if you have plays left.' : 'The recording could not be loaded. Check your connection and try again — your play was not used.';
+        err.classList.remove('hidden');
+      }
+      refreshPlayButtons(section);
+    });
+    var pr = audio.play();
+    if (pr && pr.catch) pr.catch(function () { /* reported by the error event, or the user pressed again */ });
   }
 
   function showScript(section, pi) {
@@ -666,15 +804,21 @@
   function finishSection(test, section, timeUp, quiet) {
     clearInterval(timerId);
     stopSpeech();
+    stopAudio();
     stopRecording();
     var answers = (run && run.answers) || {};
     var data = { at: Date.now(), answers: answers, timeUp: !!timeUp };
-    if (section.skill === 'listening' || section.skill === 'reading') {
-      var qs = questionsOf(section), right = 0;
-      qs.forEach(function (it) { if (+answers[it.key] === it.q.answer && answers[it.key] != null) right++; });
+    if (isQuiz(section) && !section.selfCheck) {
+      // Each question can carry its own weight (q.points), as in the DELF where exercises differ.
+      var qs = questionsOf(section), right = 0, got = 0, total = 0;
+      qs.forEach(function (it) {
+        var w = it.q.points || 1;
+        total += w;
+        if (answers[it.key] != null && +answers[it.key] === it.q.answer) { right++; got += w; }
+      });
       data.right = right;
       data.count = qs.length;
-      data.score = round1(right / qs.length * sectionPoints(section) * 2) / 2;
+      data.score = Math.round(got / total * sectionPoints(section) * 2) / 2;
       data.final = true;
     } else {
       data.final = false;
@@ -700,7 +844,7 @@
   }
   function renderSelfScore(test, section, res) {
     var rubric = rubricOf(section);
-    var answersHtml = section.tasks.map(function (task, ti) {
+    var answersHtml = isQuiz(section) ? answerSummary(section, res) : section.tasks.map(function (task, ti) {
       var mine = section.skill === 'writing'
         ? '<div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md font-body text-body-md whitespace-pre-wrap min-h-[3rem]" lang="fr">' + (res.answers[ti] ? esc(res.answers[ti]) : '<em class="text-light-on-surface-variant" lang="en">No answer</em>') + '</div>' +
           '<p class="font-body text-label-sm text-light-on-surface-variant"><span>Words:</span> <span class="font-mono">' + words(res.answers[ti]) + '</span>' + (task.minWords ? ' · <span>at least</span> <span class="font-mono">' + task.minWords + '</span>' : '') + '</p>'
@@ -729,8 +873,11 @@
       '<section class="py-section px-page-margin bg-light-surface"><div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">' +
       '<div class="flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-secondary">STEP 2 OF 2</span>' +
       '<h2 class="font-headline text-headline-md text-light-primary">Score yourself like an examiner</h2>' +
-      '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">Compare your answers with the model answers, then give yourself a mark for each line of the rubric. Be strict — examiners are. Your teacher at NOFI can also mark these with you.</p></div>' +
-      '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-lg">' + answersHtml + '</div>' +
+      '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + (isQuiz(section)
+        ? 'This book has no answer key for this section. Check each answer against the ' + (section.skill === 'listening' ? 'transcript' : 'texts on the exam pages') + ', count the points you earned in each exercise, and enter them below. Your teacher at NOFI can check them with you.'
+        : 'Compare your answers with the model answers, then give yourself a mark for each line of the rubric. Be strict — examiners are. Your teacher at NOFI can also mark these with you.') + '</p></div>' +
+      '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-lg">' + (isQuiz(section) ? '<h3 class="font-title text-title-md text-light-primary">Your answers</h3>' : '') + answersHtml + '</div>' +
+      refHtml(section, true) +
       '<form id="rubric-form" class="' + CARD + ' p-gutter-lg flex flex-col">' +
       '<h2 class="font-title text-title-lg text-light-primary mb-gutter-sm">Rubric</h2>' + rubricHtml +
       '<div class="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">' +
@@ -738,6 +885,16 @@
       '<button type="submit" class="' + BTN_RED + '"><span>Save my score</span></button></div>' +
       '<p id="rub-error" class="hidden mt-gutter-sm font-body text-label-sm text-light-error" role="alert">Give a mark for every line of the rubric.</p>' +
       '</form></div></section>';
+  }
+  function answerSummary(section, res) {
+    return section.parts.map(function (part, pi) {
+      return '<div class="flex flex-col gap-gutter-xs' + (pi ? ' border-t border-light-outline-variant pt-gutter-md' : '') + '">' +
+        '<h4 class="font-body text-label-lg text-light-on-surface" lang="fr">' + esc(part.title || ('Part ' + (pi + 1))) + '</h4>' +
+        '<p class="flex flex-wrap gap-gutter-xs">' + part.questions.map(function (q, qi) {
+          var m = res.answers[pi + '-' + qi];
+          return '<span class="inline-flex items-center gap-gutter-xs rounded-sm bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md"><span class="text-light-on-surface-variant" lang="fr">' + esc(q.q) + '</span> <strong class="text-light-primary" lang="fr">' + (m == null ? '—' : esc(q.options[m])) + '</strong></span>';
+        }).join('') + '</p></div>';
+    }).join('');
   }
   function modelHtml(task) {
     if (!task.model) return '';
@@ -756,7 +913,7 @@
     var res = resultFor(test.id, section.skill) || {};
     res.marks = marks;
     res.raw = raw;
-    res.score = round1(raw / max * sectionPoints(section) * 2) / 2;
+    res.score = Math.round(raw / max * sectionPoints(section) * 2) / 2;
     res.final = true;
     saveResult(test.id, section.skill, res);
     route();
@@ -766,7 +923,10 @@
   // Review after scoring
   function renderReview(test, section, res) {
     var body = '';
-    if (section.skill === 'listening' || section.skill === 'reading') {
+    if (isQuiz(section) && section.selfCheck) {
+      body = '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-md"><h3 class="font-title text-title-md text-light-primary">Your answers</h3>' + answerSummary(section, res) + '</div>' +
+        rubricList(section, res) + refHtml(section);
+    } else if (isQuiz(section)) {
       var n = 0;
       body = section.parts.map(function (part, pi) {
         var qs = part.questions.map(function (q, qi) {
@@ -780,23 +940,19 @@
             '<span>Correct answer:</span> <strong class="text-light-on-surface" lang="fr">' + esc(q.options[q.answer]) + '</strong></p>' +
             (q.why ? '<p class="pl-gutter-xl font-body text-label-sm text-light-on-surface-variant" lang="fr">' + esc(q.why) + '</p>' : '') + '</li>';
         }).join('');
-        var extra = section.skill === 'listening'
+        var extra = section.skill === 'listening' && part.script
           ? '<details class="rounded-md bg-light-surface-container-low p-gutter-md"><summary class="cursor-pointer font-body text-label-lg text-light-primary">Read the script</summary><div class="mt-gutter-sm font-body text-body-md flex flex-col gap-gutter-xs" lang="fr">' + scriptHtml(part) + '</div></details>'
           : '';
         return '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-secondary"><span>Part</span> ' + (pi + 1) + '</span>' +
           (part.title ? '<h3 class="font-title text-title-md text-light-primary" lang="fr">' + esc(part.title) + '</h3>' : '') + extra + '<ol>' + qs + '</ol></div>';
-      }).join('');
+      }).join('') + refHtml(section);
     } else {
       body = '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-lg">' + section.tasks.map(function (task, ti) {
         return '<div class="flex flex-col gap-gutter-sm' + (ti ? ' border-t border-light-outline-variant pt-gutter-lg' : '') + '"><span class="font-mono text-mono-md text-light-secondary"><span>Task</span> ' + (ti + 1) + '</span>' +
           '<h3 class="font-title text-title-md text-light-primary" lang="fr">' + esc(task.title) + '</h3>' +
           (section.skill === 'writing' ? '<div class="rounded-md border border-light-outline-variant p-gutter-md font-body text-body-md whitespace-pre-wrap" lang="fr">' + (res.answers[ti] ? esc(res.answers[ti]) : '—') + '</div>' : (recordings[ti] ? '<audio controls src="' + recordings[ti] + '" class="w-full max-w-md"></audio>' : '')) +
           modelHtml(task) + '</div>';
-      }).join('') + '</div>' +
-        '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-light-primary">Your rubric</h3><ul class="flex flex-col divide-y divide-light-outline-variant">' +
-        rubricOf(section).map(function (c, ci) {
-          return '<li class="flex items-center justify-between gap-gutter-md py-gutter-sm font-body text-body-md"><span>' + esc(c.label) + '</span><span class="font-mono text-mono-md">' + fmtScore((res.marks || [])[ci] || 0) + ' / ' + c.max + '</span></li>';
-        }).join('') + '</ul></div>';
+      }).join('') + '</div>' + rubricList(section, res) + refHtml(section);
     }
     var nextSkill = null;
     var r = allResults()[test.id] || {};
@@ -820,6 +976,35 @@
       '</div></section>';
   }
 
+  function rubricList(section, res) {
+    return '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-light-primary">Your rubric</h3><ul class="flex flex-col divide-y divide-light-outline-variant">' +
+      rubricOf(section).map(function (c, ci) {
+        return '<li class="flex items-center justify-between gap-gutter-md py-gutter-sm font-body text-body-md"><span>' + esc(c.label) + '</span><span class="font-mono text-mono-md">' + fmtScore((res.marks || [])[ci] || 0) + ' / ' + c.max + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+
+  // ---------- page: book activities (no timer, no score) ----------
+  function renderPractice(test, section) {
+    var audio = '';
+    (section.parts || []).forEach(function (part) {
+      if (!part.audio) return;
+      audio += '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-md">' +
+        (part.title ? '<h2 class="font-title text-title-md text-light-primary" lang="fr">' + esc(part.title) + '</h2>' : '') +
+        '<ul class="flex flex-col gap-gutter-md">' + part.audio.map(function (a) {
+          return '<li class="flex flex-col gap-gutter-xs"><span class="font-body text-label-lg text-light-on-surface" lang="fr">' + esc(a.label) + '</span>' +
+            '<audio controls preload="none" src="' + esc(a.src) + '" class="w-full"></audio></li>';
+        }).join('') + '</ul></div>';
+    });
+    var side = '<div class="' + CARD + ' p-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">' +
+      '<h2 class="font-title text-title-md text-light-primary">How to use these pages</h2><div class="flex flex-col gap-gutter-sm">' + paras(section.instructions) + '</div></div>' +
+      audio + refHtml(section);
+    app.innerHTML = sectionHeader(test, section) +
+      '<section class="py-section px-page-margin bg-light-surface"><div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">' +
+      bookColumns(section.pages, side) +
+      '<div><a href="#/t/' + test.id + '" class="' + BTN_LINE + '"><span>Back to the activities</span></a></div>' +
+      '</div></section>';
+  }
+
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-act]');
@@ -830,7 +1015,7 @@
     if (act === 'start' && section) startSection(test, section);
     else if (act === 'submit' && section) {
       var unanswered = 0;
-      if (section.skill === 'listening' || section.skill === 'reading') unanswered = sectionCount(section) - Object.keys(run.answers).length;
+      if (isQuiz(section)) unanswered = sectionCount(section) - Object.keys(run.answers).length;
       if (unanswered > 0 && !window.confirm(unanswered === 1 ? L('One question has no answer. Hand in anyway?', 'Une question n’a pas de réponse. Remettre quand même ?') : unanswered + L(' questions have no answer. Hand in anyway?', ' questions n’ont pas de réponse. Remettre quand même ?'))) return;
       finishSection(test, section, false);
     }
@@ -893,6 +1078,7 @@
   function route() {
     clearInterval(timerId);
     stopSpeech();
+    stopAudio();
     loadRun();
     var p = parsed();
     if (run && !TESTS[run.testId]) clearRun();

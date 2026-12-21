@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 .claude/
 .vercel
+
+# Publisher source files (zips, PDFs); the site uses the converted copies in site/nofi-exams/book/
+/nofi audio book/
