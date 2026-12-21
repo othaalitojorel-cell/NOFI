@@ -48,6 +48,28 @@ optionally `.env` on your computer). A hidden spam-trap field quietly drops bot 
 On your computer, every registration is also saved to `data/registrations.csv`.
 Gmail SMTP (`NOFI_SMTP_USER` / `NOFI_SMTP_PASSWORD`) is still supported as a fallback, but isn't needed.
 
+## Practice exams
+
+`site/nofi-exams/ExamCenter.html` is the NOFI exam centre (linked as **Practice exams** in the menu
+and from the Home page). Students can take:
+
+- **DELF A1** and **DELF A2** mock exams (scored out of 100; pass = 50, with at least 5/25 per skill),
+- **TCF Canada** and **TEF Canada** practice tests (shown as a percentage, not an official NCLC result),
+- **NOFI A1** and **NOFI A2**: three unit assignments and a final exam each (pass mark 60%).
+
+Every test has the four skills — listening, reading, writing, speaking — and every section has a
+countdown timer that keeps running if the student leaves, and hands the answers in at zero.
+Listening and reading are marked automatically; listening recordings are read aloud by the browser's
+French voice. For writing and speaking, students compare with a model answer and score themselves
+with the rubric (speaking can be recorded with the microphone and played back).
+Answers and scores stay in the student's browser — nothing is sent to NOFI.
+
+- `site/nofi-exams/content/` — the exam content: `delf.js`, `canada.js` (TCF/TEF), `nofi.js`;
+  `common.js` explains the format and holds the rubrics. To add a test, copy one and change it.
+- `site/nofi-exams/exam-app.js` — the timer, scoring and screens. `NOFI_PASS` sets the NOFI pass mark.
+- French for the interface is in `site/assets/i18n.js` (the exam texts themselves are already in French).
+- The answer keys are in the page's code, so this is for practice, not for graded exams.
+
 ## Live site (Vercel)
 
 The site is deployed on Vercel from the GitHub repo — every push to `main` redeploys it.
@@ -59,7 +81,7 @@ The site is deployed on Vercel from the GitHub repo — every push to `main` red
 
 ## Files
 
-- `site/` — the web pages (Home, Programs & Fees, Registration) and images
+- `site/` — the web pages (Home, Programs & Fees, Registration, Practice exams) and images
 - `server.py` — runs the site on your computer (Python, nothing to install)
 - `api/register.py` — the registration endpoint on Vercel; `api/_registration.py` holds the shared logic
 - `google-apps-script/Code.gs` — the Google Sheet + email script (paste into Apps Script)

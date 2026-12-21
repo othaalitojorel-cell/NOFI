@@ -1,0 +1,6 @@
+/* NOFI Practice Exams — small additions to the shared Tailwind styles. */
+#exam-clock { font-variant-numeric: tabular-nums; }
+#exam-timerbar { transition: background-color 300ms ease; }
+#exam-app fieldset legend { padding: 0; }
+#exam-app article p + p { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { #exam-timerbar { transition: none; } }
