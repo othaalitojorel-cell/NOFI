@@ -16,8 +16,8 @@
     'Winter Cohort begins': 'La session d’hiver commence le',
     'January 4, 2027': '4 janvier 2027',
     '— In-person in Northern Ontario & live online.': '— en personne dans le Nord de l’Ontario et en direct en ligne.',
-    '— new groups every two weeks until March 15. In person in Northern Ontario & live online.':
-      '— un nouveau groupe toutes les deux semaines jusqu’au 15 mars. En personne dans le Nord de l’Ontario et en direct en ligne.',
+    '— new groups every two weeks until March 15. In person in Sault Ste. Marie & live online.':
+      '— un nouveau groupe toutes les deux semaines jusqu’au 15 mars. En personne à Sault-Sainte-Marie et en direct en ligne.',
     'NOFI — Northern Ontario French Institute': 'NOFI — Institut français du Nord de l’Ontario',
     'Primary': 'Navigation principale',
     'Overview': 'Accueil',
@@ -28,6 +28,10 @@
     'Site menu': 'Menu du site',
     'Open menu': 'Ouvrir le menu',
     'Close menu': 'Fermer le menu',
+    'In-person classes': 'Cours en personne',
+    'Sault Ste. Marie Public Library — North Branch': 'Bibliothèque publique de Sault-Sainte-Marie — succursale Nord',
+    'Get directions': 'Itinéraire',
+    'Where: Sault Ste. Marie Public Library — North Branch, 232 Northern Ave E.': 'Lieu : Bibliothèque publique de Sault-Sainte-Marie — succursale Nord, 232 Northern Ave E.',
     'Northern Ontario French Institute — La langue, La culture, L’avenir. Standard A1–C2 classes and DELF/TCF/TEF preparation in person and online.':
       'Institut français du Nord de l’Ontario — La langue, la culture, l’avenir. Cours réguliers de A1 à C2 et préparation au DELF, TCF et TEF, en personne et en ligne.',
     'Contact, Office & Socials': 'Contact, bureau et réseaux sociaux',
@@ -38,8 +42,8 @@
 
     // ---- Home ----
     'NORTHERN ONTARIO FRENCH INSTITUTE • WINTER COHORT': 'INSTITUT FRANÇAIS DU NORD DE L’ONTARIO • SESSION D’HIVER',
-    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — classes begin January 4, 2027.':
-      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne dans le Nord de l’Ontario ou en direct en ligne — les cours commencent le 4 janvier 2027.',
+    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Sault Ste. Marie or live online — classes begin January 4, 2027.':
+      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne à Sault-Sainte-Marie ou en direct en ligne — les cours commencent le 4 janvier 2027.',
     'View programs & fees': 'Voir les programmes et frais',
     'Winter cohort at a glance': 'La session d’hiver en bref',
     'Winter Cohort at a glance': 'La session d’hiver en bref',
@@ -54,8 +58,8 @@
     'HOW WE TEACH': 'NOTRE APPROCHE',
     'Standard classes, assignments, and assessments — in every program.': 'Cours réguliers, devoirs et évaluations — dans chaque programme.',
     'Live classes': 'Cours en direct',
-    'Small groups led by native French speakers, in our Northern Ontario classroom or live online — the same curriculum either way.':
-      'De petits groupes animés par des francophones natifs, dans notre salle de classe du Nord de l’Ontario ou en direct en ligne — le même programme dans les deux cas.',
+    'Small groups led by native French speakers, at the Sault Ste. Marie Public Library (North Branch) or live online — the same curriculum either way.':
+      'De petits groupes animés par des francophones natifs, à la Bibliothèque publique de Sault-Sainte-Marie (succursale Nord) ou en direct en ligne — le même programme dans les deux cas.',
     'Weekly assignments': 'Devoirs hebdomadaires',
     'Graded reading, writing, and listening work every week, with written feedback so you know exactly what to practise next.':
       'Des travaux notés de lecture, d’écriture et d’écoute chaque semaine, avec des commentaires écrits pour savoir exactement quoi pratiquer ensuite.',
@@ -165,7 +169,7 @@
     'Not sure': 'Je ne sais pas',
     'How would you like to attend?': 'Comment souhaitez-vous suivre les cours?',
     'In person': 'En personne',
-    'Classroom in Northern Ontario': 'En classe dans le Nord de l’Ontario',
+    'Public Library, North Branch — Sault Ste. Marie': 'Bibliothèque publique, succursale Nord — Sault-Sainte-Marie',
     'Live online': 'En direct en ligne',
     'Join from anywhere in Canada': 'De partout au Canada',
     'Please choose how you’d like to attend.': 'Veuillez choisir comment vous souhaitez suivre les cours.',
@@ -224,8 +228,8 @@
     'On request': 'Sur demande',
     'PRICING • FRENCH A1, A2, B1–B2': 'TARIFS • FRANÇAIS A1, A2, B1–B2',
     'One course, three paces.': 'Un cours, trois rythmes.',
-    'French A1, A2 and B1–B2 (Édito textbook for your level) in small groups of 5 students, online or in person in Ontario. Every level uses the same three packages — 24 sessions, about 40 hours — with a weekly 2-hour in-person speaking workshop. You choose the pace.':
-      'Français A1, A2 et B1–B2 (manuel Édito de votre niveau) en petits groupes de 5 personnes, en ligne ou en personne en Ontario. Chaque niveau offre les trois mêmes forfaits — 24 séances, environ 40 heures — avec un atelier oral hebdomadaire de 2 heures en personne. Vous choisissez le rythme.',
+    'French A1, A2 and B1–B2 (Édito textbook for your level) in small groups of 5 students, online or in person in Sault Ste. Marie. Every level uses the same three packages — 24 sessions, about 40 hours — with a weekly 2-hour in-person speaking workshop. You choose the pace.':
+      'Français A1, A2 et B1–B2 (manuel Édito de votre niveau) en petits groupes de 5 personnes, en ligne ou en personne à Sault-Sainte-Marie. Chaque niveau offre les trois mêmes forfaits — 24 séances, environ 40 heures — avec un atelier oral hebdomadaire de 2 heures en personne. Vous choisissez le rythme.',
     'Essentiel': 'Essentiel',
     'Intensif': 'Intensif',
     'Immersion': 'Immersion',
@@ -307,8 +311,8 @@
     'NOFI — Privacy Policy': 'NOFI — Politique de confidentialité',
 
     // ---- Start dates ----
-    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Northern Ontario or live online — the first groups start January 4, 2027, with new groups every two weeks until March 15.':
-      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne dans le Nord de l’Ontario ou en direct en ligne — les premiers groupes commencent le 4 janvier 2027, puis un nouveau groupe toutes les deux semaines jusqu’au 15 mars.',
+    'French courses from A1 to C2 and DELF / TCF / TEF preparation, taught by native French speakers. Join us in person in Sault Ste. Marie or live online — the first groups start January 4, 2027, with new groups every two weeks until March 15.':
+      'Des cours de français de A1 à C2 et une préparation au DELF, TCF et TEF, donnés par des francophones natifs. Joignez-vous à nous en personne à Sault-Sainte-Marie ou en direct en ligne — les premiers groupes commencent le 4 janvier 2027, puis un nouveau groupe toutes les deux semaines jusqu’au 15 mars.',
     'Start dates': 'Dates de début',
     'Jan 4 → Mar 15, 2027': '4 janv. → 15 mars 2027',
     'Start on your date': 'Commencez à la date choisie',
